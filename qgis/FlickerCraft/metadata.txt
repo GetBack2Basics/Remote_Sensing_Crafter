@@ -1,0 +1,40 @@
+[general]
+name=Remote Sensing Crafter: FlickerCraft
+description=Rapidly alternate between map layers, groups, and map themes to visually compare differences.
+version=2.3.0
+qgisMinimumVersion=3.16
+author=George Corea
+email=coreagc@gmail.com
+about=Part of the Remote Sensing Crafter suite for QGIS. FlickerCraft cycles through layers, groups, or map themes, or toggles a single layer on and off, so before/after imagery and competing classifications can be compared visually. It supports saved flicker configurations, keyboard shortcuts, layer filtering, and map themes. Originally developed by George Corea (NSW Department of Environment & Heritage) and maintained by the VMR team at Remote Sensing and Reg Map Services, Science and Insights, NSW Department of Climate Change, Energy, the Environment and Water.
+repository=https://github.com/GetBack2Basics/PixelCraft/tree/main/qgis/FlickerCraft
+tracker=https://github.com/GetBack2Basics/PixelCraft/issues
+tags=comparison,visualization,layers,flicker,toggle,imagery,analysis,temporal,themes,remote sensing
+category=Plugins
+icon=icon.png
+experimental=False
+deprecated=False
+plugin_menu_group=Remote Sensing Crafter
+
+[tooltips]
+json_selection=Select a JSON configuration file that defines layers, styles, and groups to be loaded
+layer_filter=Filter layers by name to find specific layers quickly
+refresh_layers=Refresh the list of available layers in the current project
+interval=Control the speed of the flickering effect in seconds (lower values = faster flickering)
+flicker_button=Start or stop the layer flickering process
+save_button=Save your current flicker settings to a JSON file for future use
+load_button=Load previously saved flicker settings from a JSON file
+view_button=View the content of the current JSON configuration file
+layer_selection=Select layers to use for flickering
+add_layers=Add selected layers to the flicker sequence
+remove_layers=Remove selected layers from the flicker sequence
+move_up=Move the selected layer up in the flicker sequence
+move_down=Move the selected layer down in the flicker sequence
+settings_button=Configure layer selection and flicker settings
+all_layers=Show all available items (layers, groups, and themes) in the list
+vector_checkbox=Show only vector layers in the available layers list
+raster_checkbox=Show only raster layers in the available layers list
+groups_checkbox=Show only layer groups in the available layers list
+themes_checkbox=Show only map themes in the available layers list
+direct_view=View all available layers in a simple dialog (for troubleshooting)
+fix_button=Emergency fix for layer display issues
+clear_button=Remove all layers from the flicker sequence

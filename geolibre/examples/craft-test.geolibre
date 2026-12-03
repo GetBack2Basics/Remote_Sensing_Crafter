@@ -1,0 +1,85 @@
+{
+  "version": "0.2.0",
+  "name": "Craft Suite v1 — GeoLibre test project",
+  "mapView": {
+    "center": [10, 25],
+    "zoom": 1.6,
+    "bearing": 0,
+    "pitch": 0,
+    "bbox": [-170, -60, 180, 75]
+  },
+  "basemapStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
+  "basemapVisible": true,
+  "basemapOpacity": 1,
+  "blankBackgroundColor": null,
+  "layers": [
+    {
+      "id": "craft-countries",
+      "name": "Craft test — World countries",
+      "type": "geojson",
+      "visible": true,
+      "opacity": 0.9,
+      "source": {
+        "type": "geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
+      },
+      "style": {
+        "fillColor": "#0f766e",
+        "fillOpacity": 0.18,
+        "strokeColor": "#115e59",
+        "strokeWidth": 0.5,
+        "circleRadius": 3
+      }
+    },
+    {
+      "id": "craft-places",
+      "name": "Craft test — Populated places",
+      "type": "geojson",
+      "visible": true,
+      "opacity": 0.95,
+      "source": {
+        "type": "geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson"
+      },
+      "style": {
+        "fillColor": "#b45309",
+        "strokeColor": "#92400e",
+        "strokeWidth": 0.5,
+        "circleRadius": 2.5
+      }
+    },
+    {
+      "id": "craft-dem",
+      "name": "Craft test — Reno–Tahoe DEM (COG)",
+      "type": "cog",
+      "visible": true,
+      "opacity": 1,
+      "source": {
+        "type": "raster",
+        "url": "https://data.source.coop/opengeos/data/workshops/ngis-2026/reno_tahoe_dem.tif"
+      },
+      "metadata": {
+        "bandCount": 1,
+        "rasterState": {
+          "mode": "single",
+          "bands": [1],
+          "rescale": [1200, 3000]
+        }
+      }
+    }
+  ],
+  "layerGroups": [],
+  "styles": {},
+  "plugins": {
+    "manifestUrls": [],
+    "activePluginIds": [
+      "pixelcraft",
+      "gridcraft",
+      "flickercraft",
+      "markercraft",
+      "projectcraft"
+    ],
+    "mapControlPositions": {},
+    "settings": {}
+  }
+}

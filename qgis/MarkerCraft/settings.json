@@ -1,0 +1,143 @@
+{
+  "layer_settings": {
+    "layer_name": "cvmsre",
+    "field_1": "IsClearing",
+    "field_2": "Notes",
+    "field_1_enabled": true,
+    "field_2_enabled": true,
+    "filter_field": "IsClearing"
+  },
+  "tool_settings": {
+    "zoom_scale": 10000,
+    "debug_mode": true,
+    "tool_name": "MarkerCraft",
+    "help_text": "Use the following key combinations to mark features:",
+    "highlight": true,
+    "highlight_color": "#ffffff",
+    "highlight_width": 3,
+    "reset_when_empty": false,
+    "web_urls": {
+      "minview": "https://minview.geoscience.nsw.gov.au/#/?lon={lon}&lat={lat}&z=15&l=ut9:y:100,ut8:y:100,ut7:y:100,dr1:y:100",
+      "wayback": "https://livingatlas.arcgis.com/wayback/#active=12428&mapCenter={lon}%2C{lat}%2C18",
+      "google": "https://www.google.com/maps?q={lat},{lon}&z=17",
+      "bing": "https://www.bing.com/maps?cp={lat}~{lon}&lvl=17",
+      "osm": "https://www.openstreetmap.org/#map=17/{lat}/{lon}",
+      "Google": "https://www.google.com/maps/place/{lat},{lon}",
+      "Maps": "https://maps.app.goo.gl/?q={lat},{lon}"
+    },
+    "key_timeout": 2000,
+    "click_action_timeout": 5000,
+    "highlight_duration": 1000,
+    "highlight_colors": {
+      "mgrs": [
+        255,
+        0,
+        255,
+        100
+      ],
+      "default": [
+        255,
+        0,
+        0,
+        50
+      ],
+      "alt": [
+        0,
+        255,
+        0,
+        70
+      ],
+      "ctrl": [
+        0,
+        0,
+        255,
+        70
+      ]
+    }
+  },
+  "filter_list": [
+    "y",
+    "n",
+    "u"
+  ],
+  "key_bindings": {
+    "m": {
+      "action": "capture_mgrs",
+      "field_1": "",
+      "field_2": "",
+      "instruction": ""
+    },
+    "y": {
+      "action": "mark_text_next",
+      "field_1": "y",
+      "field_2": "",
+      "instruction": ""
+    },
+    "c": {
+      "action": "mark_text_next",
+      "field_1": "c",
+      "field_2": "",
+      "instruction": ""
+    },
+    "g": {
+      "action": "open_google_earth",
+      "field_1": "",
+      "field_2": "",
+      "instruction": "Open in Google Earth"
+    },
+    "b": {
+      "action": "zoom_default",
+      "field_1": "",
+      "field_2": "",
+      "instruction": "Zoom to default scale"
+    },
+    "n": {
+      "action": "mark_text_next",
+      "field_1": "n",
+      "field_2": "",
+      "instruction": ""
+    },
+    "u": {
+      "action": "mark_text_next",
+      "field_1": "u",
+      "field_2": "",
+      "instruction": ""
+    },
+    "z": {
+      "action": "prev_feature",
+      "field_1": "",
+      "field_2": "",
+      "instruction": ""
+    },
+    "x": {
+      "action": "next_feature",
+      "field_1": "",
+      "field_2": "",
+      "instruction": ""
+    }
+  },
+  "highlight_selected_polygon": true,
+  "polygon_highlight_style": {
+    "color": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "line_width": 3,
+    "line_style": "solid",
+    "fill_color": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": true
+  },
+  "ui_settings": {
+    "active_color": "green",
+    "inactive_color": "red",
+    "status_font_size": 16,
+    "message_duration": 3
+  }
+}

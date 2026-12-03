@@ -1,0 +1,29 @@
+[general]
+name=Remote Sensing Crafter: MarkerCraft
+description=Review vector features with keyboard shortcuts, mark them with attribute values, and track progress through a layer.
+version=2.1.0
+qgisMinimumVersion=3.16
+author=George Corea
+email=coreagc@gmail.com
+about=Part of the Remote Sensing Crafter suite for QGIS. MarkerCraft is a systematic feature-review tool. It steps through features with keyboard shortcuts, writes attribute values and notes, tracks completed and remaining counts, and can capture MGRS coordinates for field follow-up. It is designed for quality assurance, data verification, and image-interpretation workflows where every feature must be checked and marked. Originally developed by George Corea (NSW Department of Environment & Heritage) and maintained by the VMR team at Remote Sensing and Reg Map Services, Science and Insights, NSW Department of Climate Change, Energy, the Environment and Water.
+repository=https://github.com/GetBack2Basics/PixelCraft/tree/main/qgis/MarkerCraft
+tracker=https://github.com/GetBack2Basics/PixelCraft/issues
+hasProcessingProvider=no
+experimental=False
+deprecated=False
+tags=vector,attributes,keyboard,shortcuts,editor,verification,quality control,mgrs,coordinates,remote sensing
+category=Plugins
+plugin_menu_group=Remote Sensing Crafter
+icon=icon.png
+
+[tooltips]
+toggle_tool=Toggle the MarkerCraft tool on/off to process features with keyboard shortcuts. It has to be green for the functions to work.
+help_button=Display help information about available keyboard shortcuts and how to use them
+status_indicator=Click to toggle the active state of the MarkerCraft tool
+progress_label=Shows your current progress through all features
+counts_label=Shows counts of features by attribute value
+save_button=Save current settings to a JSON file
+load_button=Load settings from a JSON file
+settings_button=Edit settings.json file with your system's default editor
+dock_widget=MarkerCraft status and information panel
+debug_button=Toggle debug mode on/off - enables detailed logs in the console under "MarkerCraft"

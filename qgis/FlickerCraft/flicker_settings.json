@@ -1,0 +1,30 @@
+{
+  "// FLICKER KEYBOARD SHORTCUTS": "===================================================",
+  "// Alt+1-9": "Toggle visibility of layers/groups in shortcut_items list",
+  "// Alt+Left/Right": "Navigate manually through flicker sequence",
+  "// Alt+,": "Pause flickering",
+  "// Alt+.": "Resume flickering",
+  "keyboard_shortcuts": {
+    "pause": "Alt+,",
+    "resume": "Alt+.",
+    "previous": "Alt+Left",
+    "next": "Alt+Right"
+  },
+  "toggle_interval": 2.0,
+  "selected_layers": [],
+  "layer_filter": {
+    "all_layers": true,
+    "vector": false,
+    "raster": false,
+    "groups": false,
+    "themes": false
+  },
+  "shortcut_items": [],
+  "ui_state": {
+    "dock_widget_visible": true,
+    "dock_widget_position": "right",
+    "simplified_ui": true,
+    "debug_mode": false,
+    "has_valid_settings": false
+  }
+}

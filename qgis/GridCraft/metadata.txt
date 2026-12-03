@@ -1,0 +1,31 @@
+[general]
+name=Remote Sensing Crafter: GridCraft
+qgisMinimumVersion=3.0
+description=Create a reference grid from a raster layer with customizable grid size, optional polygon clipping, and multiple output formats.
+version=1.1.0
+author=George Corea
+email=coreagc@gmail.com
+about=Part of the Remote Sensing Crafter suite for QGIS. GridCraft creates a reference grid based on a raster layer's extent and a target map scale. Grids can be clipped to a polygon layer, labelled with alphabetic rows and numeric columns, and saved as Shapefile, GeoPackage, GeoJSON, KML, or MapInfo. Originally developed by George Corea (NSW Department of Environment & Heritage) and maintained by the VMR team at Remote Sensing and Reg Map Services, Science and Insights, NSW Department of Climate Change, Energy, the Environment and Water.
+icon=icon.png
+category=Plugins
+tags=grid,reference,fieldwork,raster,clip,remote sensing
+experimental=False
+deprecated=False
+plugin_menu_group=Remote Sensing Crafter
+
+[about]
+repository=https://github.com/GetBack2Basics/PixelCraft/tree/main/GridCraft
+tracker=https://github.com/GetBack2Basics/PixelCraft/issues
+
+[help]
+raster_layer=Select a raster layer as the basis for grid creation
+scale=Enter the map scale for grid size calculation
+suggested=Suggested grid size based on raster extent and scale
+grid_size=Enter the size for each grid cell
+clip_layer=Optionally select a polygon layer to clip the grid (select 'No clip' to skip clipping)
+create_button=Create a grid with the specified parameters
+output_filename=Base name for the output file (without extension)
+browse_button=Select location and filename for the output file
+output_format=Choose the file format for the output grid layer
+use_raster_crs=When checked, the output will use the same CRS as the selected raster layer
+output_crs=Select a custom coordinate reference system for the output if not using the raster layer's CRS

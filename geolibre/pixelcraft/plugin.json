@@ -1,0 +1,1 @@
+{"id": "pixelcraft", "name": "Remote Sensing Crafter: PixelCraft", "version": "1.0.0", "entry": "dist/index.js", "description": "Inspect raster values, plan polygon edits, and export a PixelCraft edit recipe for QGIS.", "engines": ["maplibre", "mapbox", "cesium", "arcgis"]}

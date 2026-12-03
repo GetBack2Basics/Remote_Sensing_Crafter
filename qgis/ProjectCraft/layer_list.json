@@ -1,0 +1,22 @@
+{
+  "layers": [
+    {
+      "data_file": "C:\\Data\\ECM\\R122\\EDIT\\t56jlm_20250227\\cvmsre_t56jlm_d2024122420250227_aeam6.shp",
+      "qml_file": "C:\\Data\\ECM\\R122\\EDIT\\t56jlm_20250227\\cvmsre.qml",
+      "layer_name": "cvmsre",
+      "group_name": "Vector"
+    },
+    {
+      "data_file": "C:\\Data\\ECM\\R122\\EDIT\\t56jlm_20250227\\cfmsre_t56jlm_20250227_ab0m6.img",
+      "qml_file": "C:\\Data\\ECM\\R122\\EDIT\\t56jlm_20250227\\sentinel.qml",
+      "layer_name": "Current_Image",
+      "group_name": "Satellite_Images"
+    },
+    {
+      "data_file": "C:\\Data\\ECM\\R122\\EDIT\\t56jlm_20250227\\cemsre_t56jlm_20241224_ab0m6.img",
+      "qml_file": "C:\\Data\\ECM\\R122\\EDIT\\t56jlm_20250227\\sentinel.qml",
+      "layer_name": "Previous_Image",
+      "group_name": "Satellite_Images"
+    }
+  ]
+}

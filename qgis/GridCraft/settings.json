@@ -1,0 +1,10 @@
+{
+    "raster_layer": "",
+    "clip_layer": "No clip",
+    "scale_input": "17857",
+    "grid_size_input": "",
+    "output_filename": "grid",
+    "output_format": "ESRI Shapefile",
+    "output_crs": "EPSG:4326",
+    "use_raster_crs": true
+}

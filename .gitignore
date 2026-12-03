@@ -1,3 +1,31 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+node_modules/
+
+# Editors
 .vscode/
+.idea/
+*.swp
+
+# Build output
+dist/
+build/
+*.zip
+
+# Local source snapshots and large media (not part of the plugin suite)
+input/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

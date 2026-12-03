@@ -1,0 +1,1 @@
+{"id": "gridcraft", "name": "Remote Sensing Crafter: GridCraft", "version": "1.0.0", "entry": "dist/index.js", "description": "Create a labelled reference grid from a vector layer extent or the current map view.", "engines": ["maplibre", "mapbox", "cesium", "arcgis"]}

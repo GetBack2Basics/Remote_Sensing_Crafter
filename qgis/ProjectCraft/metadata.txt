@@ -1,0 +1,47 @@
+[general]
+name=Remote Sensing Crafter: ProjectCraft
+description=Load a standard set of layers with assigned styles and groups into a QGIS project from a JSON configuration.
+version=1.3.0
+qgisMinimumVersion=3.16
+author=George Corea
+email=coreagc@gmail.com
+about=Part of the Remote Sensing Crafter suite for QGIS. ProjectCraft turns a JSON layer manifest into a consistently styled, grouped QGIS project. It can scan a data folder to generate the manifest, apply QML styles, restore layer properties, save and load map themes, and show detailed debug output when a pattern does not match. It is designed for teams who repeat the same project setup for every dataset. Originally developed by George Corea (NSW Department of Environment & Heritage) and maintained by the VMR team at Remote Sensing and Reg Map Services, Science and Insights, NSW Department of Climate Change, Energy, the Environment and Water.
+repository=https://github.com/GetBack2Basics/PixelCraft/tree/main/qgis/ProjectCraft
+tracker=https://github.com/GetBack2Basics/PixelCraft/issues
+hasProcessingProvider=no
+experimental=False
+deprecated=False
+category=Plugins
+tags=project,layers,styles,qml,map themes,configuration,automation,remote sensing
+plugin_menu_group=Remote Sensing Crafter
+icon=icon.png
+
+[tooltips]
+json_selection=Select a JSON configuration file that defines layers, styles, and groups to be loaded
+browse_folder=Select the folder containing data files to be scanned for layers
+generate_json=Generate a JSON file based on the folder content using specified patterns and keys
+load_layers=Load layers defined in the JSON file into the current QGIS project
+view_file=Open the file in the default text editor to review or edit its contents
+config_file=Select a configuration file that defines layer patterns and settings for scanning folders
+close=Close this dialog and save settings
+save_themes=Save all current map themes to a file for later use or sharing
+load_themes=Load map themes from a previously saved file
+view_themes=View map theme file in text editor to review its contents
+debug_mode=Enable detailed debug information while loading layers and pattern matching
+data_list_field=JSON configuration file that defines patterns for detecting data layers from folder structure
+layer_list_field=Output JSON file that will hold the list of layers to load into QGIS
+data_folder_field=Base folder containing your data files that will be scanned for layer files matching patterns
+key1_field=Enter the first key (e.g., code) if needed, or leave empty to use wildcards in patterns
+key2_field=Enter the second key (e.g., era) if needed, or leave empty to use wildcards in patterns
+debug_window=Open a window showing detailed debug information for troubleshooting
+pattern_matching=View detailed information about pattern matching and file detection
+auto_scroll=Automatically scroll to show new log messages as they appear
+word_wrap=Toggle word wrapping in log display to improve readability
+save_log=Save the current debug log to a text file
+
+[examples]
+data_folder=C:/Data/Project/Landsat
+code=t55hfc
+era=2425
+config_file=layer_config.json
+json_path=layers.json

@@ -1,0 +1,1 @@
+{"id": "flickercraft", "name": "Remote Sensing Crafter: FlickerCraft", "version": "1.0.0", "entry": "dist/index.js", "description": "Flicker layers on and off to compare imagery dates, classifications, or map themes.", "engines": ["maplibre", "mapbox", "cesium", "arcgis"]}

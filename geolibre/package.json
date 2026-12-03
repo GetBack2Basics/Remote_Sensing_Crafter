@@ -1,0 +1,25 @@
+{
+  "name": "craft-geolibre-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Craft suite for GeoLibre: five v1.0.0 plugins built as installable GeoLibre bundles.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "install:desktop": "node scripts/build.mjs && node scripts/package.mjs && node scripts/install-desktop.mjs",
+    "launch": "node scripts/launch-desktop.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "loadtest": "node scripts/load-test.mjs",
+    "hosttest": "node --import tsx scripts/host-loader-test.mjs",
+    "verify": "npm run typecheck && npm test && npm run package && npm run smoke && npm run loadtest",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

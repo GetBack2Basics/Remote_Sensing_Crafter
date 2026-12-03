@@ -1,0 +1,1 @@
+{"id": "projectcraft", "name": "Remote Sensing Crafter: ProjectCraft", "version": "1.0.0", "entry": "dist/index.js", "description": "Load a standard layer set with groups from a JSON manifest, so every GeoLibre project starts the same way.", "engines": ["maplibre", "mapbox", "cesium", "arcgis"]}

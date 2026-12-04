@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "name": "AVIRIS-3 dNBR Grid Review",
+  "mapView": {
+    "center": [-118.5, 34.1],
+    "zoom": 12,
+    "bearing": 0,
+    "pitch": 0
+  },
+  "basemapStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
+  "basemapVisible": true,
+  "basemapOpacity": 1,
+  "blankBackgroundColor": null,
+  "layers": [],
+  "layerGroups": [],
+  "styles": {},
+  "plugins": {
+    "manifestUrls": [],
+    "activePluginIds": [
+      "projectcraft",
+      "gridcraft",
+      "flickercraft",
+      "markercraft",
+      "pixelcraft"
+    ],
+    "mapControlPositions": {},
+    "settings": {}
+  }
+}

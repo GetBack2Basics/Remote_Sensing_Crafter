@@ -49,6 +49,8 @@ GeoLibre checkout.
 
 ## Load the test project
 
+### Craft Suite Test (Natural Earth + COG)
+
 Open [`examples/craft-test.geolibre`](examples/craft-test.geolibre) in GeoLibre
 (**File → Open**, or drag it onto the window). It contains:
 
@@ -65,6 +67,35 @@ Then try:
 2. **GridCraft** — choose *Current map view*, 1,000 km cells, and **Create grid**.
 3. **MarkerCraft** — pick *World countries*, set `reviewed` to `yes`, and step
    through with **Mark & next**.
+4. **FlickerCraft** — add the DEM and countries, set interval to 1 s, press
+   **Start**.
+5. **PixelCraft** — select the DEM, press **Sample view**, then **Click to sample**
+   and click the map.
+
+### AVIRIS-3 dNBR Grid Review Test (Grid-First Workflow)
+
+Open [`examples/aviris-dnbr-test.geolibre`](examples/aviris-dnbr-test.geolibre) to
+test the grid-first review workflow with real burn severity data:
+
+- **dNBR Quick Test (48MB)** — AVIRIS-3 dNBR tile for Southern California wildfires
+  (January 2025), local file in `examples/aviris-data/`.
+
+Workflow:
+
+1. **ProjectCraft** — Load additional dNBR tiles from [JPL POPO](https://popo.jpl.nasa.gov/pub/LA_Fires/dist/nbrs/)
+2. **GridCraft** — Create review grid over dNBR extent (work units)
+3. **FlickerCraft** — Compare multiple dNBR tiles within grid cells
+4. **MarkerCraft** — Step through grid cells, mark as reviewed
+5. **PixelCraft** — Inspect dNBR values, export edit recipes
+
+dNBR values: -0.5 (unburned) to +1.0 (high severity). The test project rescales
+to [-0.5, 1.0] for visualization.
+
+### Future: HOT Tasking Manager Integration
+
+Grid cells exported as GeoJSON → [HOT Tasking Manager](https://github.com/hotosm/tasking-manager) tasks  
+Reviewers assigned cells → GeoLibre filters to assigned cells  
+MarkerCraft progress → HOT status API
 4. **FlickerCraft** — select the countries and DEM layers, press **Start**, then
    Space to stop.
 5. **PixelCraft** — pick the DEM as the target, press **Sample view**, create an

@@ -189,7 +189,7 @@ API to write pixels back into a COG. PixelCraft v1 therefore splits the workflow
 
 Apply the recipe in the QGIS PixelCraft plugin (or a Python/GDAL writer). This is
 the same design recorded in
-[`docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md`](../docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md).
+[`geolibre/docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md`](docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md).
 
 ## Troubleshooting
 

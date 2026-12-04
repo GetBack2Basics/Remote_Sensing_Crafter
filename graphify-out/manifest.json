@@ -551,29 +551,17 @@
     "ast_hash": "c7078d5768f8734ea721ca02bc561b32",
     "semantic_hash": "c7078d5768f8734ea721ca02bc561b32"
   },
-  "scripts/package_plugins.py": {
-    "mtime": 1796340336.8069036,
-    "seen": 1796423309.7980735,
-    "ast_hash": "deb9a233f9c2a7355390a08d19b38138",
-    "semantic_hash": "deb9a233f9c2a7355390a08d19b38138"
-  },
   "README.md": {
-    "mtime": 1796340336.6853251,
-    "seen": 1796423309.7980735,
-    "ast_hash": "6c4dc4f55d3b8ef4b7d68bec19f0c69a",
-    "semantic_hash": "6c4dc4f55d3b8ef4b7d68bec19f0c69a"
-  },
-  "docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md": {
-    "mtime": 1796340336.6910758,
-    "seen": 1796423309.7980735,
-    "ast_hash": "d2e10ce2466062fe9e04f44223fb0324",
-    "semantic_hash": "d2e10ce2466062fe9e04f44223fb0324"
+    "mtime": 1796424867.1807866,
+    "seen": 1796424906.525891,
+    "ast_hash": "6d9a9e9e922d579b945ff4d3599f831b",
+    "semantic_hash": "6d9a9e9e922d579b945ff4d3599f831b"
   },
   "geolibre/README.md": {
-    "mtime": 1796342916.000107,
-    "seen": 1796423309.7980735,
-    "ast_hash": "83302c4153d30b02f3b40545ab89f7c5",
-    "semantic_hash": "83302c4153d30b02f3b40545ab89f7c5"
+    "mtime": 1796424867.3329406,
+    "seen": 1796424906.525891,
+    "ast_hash": "b65bb851de70c7381207c8b6450ce0d7",
+    "semantic_hash": "b65bb851de70c7381207c8b6450ce0d7"
   },
   "geolibre/examples/AVIRIS-3_TEST_SUMMARY.md": {
     "mtime": 1796348215.4192674,
@@ -624,10 +612,10 @@
     "semantic_hash": "5a07044f14bb64397a9987d401492907"
   },
   "qgis/PixelCraft/README.md": {
-    "mtime": 1796340336.7610974,
-    "seen": 1796423309.7980735,
-    "ast_hash": "0afd75300d1da8d6832202415711fd6f",
-    "semantic_hash": "0afd75300d1da8d6832202415711fd6f"
+    "mtime": 1796424867.5050092,
+    "seen": 1796424906.525891,
+    "ast_hash": "3ff49aa8c54925bac3672fbd4b51dc85",
+    "semantic_hash": "3ff49aa8c54925bac3672fbd4b51dc85"
   },
   "qgis/PixelCraft/metadata.txt": {
     "mtime": 1796340336.7827744,
@@ -676,5 +664,17 @@
     "seen": 1796423309.7980735,
     "ast_hash": "b3be14f2d3925aaf10fcc5dfa3fdb424",
     "semantic_hash": "b3be14f2d3925aaf10fcc5dfa3fdb424"
+  },
+  "qgis/scripts/package_plugins.py": {
+    "mtime": 1796424840.401237,
+    "seen": 1796424906.525891,
+    "ast_hash": "cf1c1a1f3d7163ae32a554ba2c521e0f",
+    "semantic_hash": "cf1c1a1f3d7163ae32a554ba2c521e0f"
+  },
+  "geolibre/docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md": {
+    "mtime": 1796424876.1849394,
+    "seen": 1796424906.525891,
+    "ast_hash": "2d10ac0cb7b14bbc2abd74798905d355",
+    "semantic_hash": "2d10ac0cb7b14bbc2abd74798905d355"
   }
 }

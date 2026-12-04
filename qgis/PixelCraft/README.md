@@ -6,7 +6,7 @@ PixelCraft is a QGIS plugin for correcting raster cell values by drawing or sele
 
 PixelCraft is part of the **[Craft suite](../../README.md)** for QGIS, alongside [GridCraft](../GridCraft/README.md), [FlickerCraft](../FlickerCraft/README.md), [MarkerCraft](../MarkerCraft/README.md), and [ProjectCraft](../ProjectCraft/README.md).
 
-> **Project status:** PixelCraft is a working QGIS plugin (v1.1.0), not a standalone Python library. An earlier README described a general-purpose raster library (`src/engine`, `src/spectral`, NDVI/NDWI, etc.) that does not exist in this repository; that description has been replaced with documentation for the code that is actually here. A plan for porting the toolkit to GeoLibre as a plugin suite is in [docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md](docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md).
+> **Project status:** PixelCraft is a working QGIS plugin (v1.1.0), not a standalone Python library. An earlier README described a general-purpose raster library (`src/engine`, `src/spectral`, NDVI/NDWI, etc.) that does not exist in this repository; that description has been replaced with documentation for the code that is actually here. The matching GeoLibre TypeScript suite architecture is documented in [geolibre/docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md](../../geolibre/docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md).
 
 ---
 
@@ -220,7 +220,7 @@ The proposed suite is one external GeoLibre plugin, **PixelCraft for GeoLibre**,
 - **Selections** — copy selected features into the edit layer.
 - **Apply / Restore (optional)** — generate a new GeoTIFF or call a local sidecar; never silently pretend a remote COG was edited.
 
-The full capability matrix, API mapping, data model, milestones, risks, and open questions are in **[docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md](docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md)**.
+The full capability matrix, API mapping, data model, milestones, risks, and open questions are in **[geolibre/docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md](../../geolibre/docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md)**.
 
 ---
 

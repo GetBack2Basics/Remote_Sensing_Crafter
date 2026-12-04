@@ -6,8 +6,8 @@ at the root of the archive, which is what QGIS expects for
 "Install from ZIP".
 
 Usage:
-    python scripts/package_plugins.py
-    python scripts/package_plugins.py --out dist
+    python qgis/scripts/package_plugins.py
+    python qgis/scripts/package_plugins.py --out dist
 """
 
 from __future__ import annotations
@@ -61,12 +61,13 @@ def main() -> int:
     parser.add_argument("--out", default="dist", help="Output directory (default: dist)")
     args = parser.parse_args()
 
-    repo = Path(__file__).resolve().parent.parent
-    out_dir = (repo / args.out).resolve()
+    qgis_dir = Path(__file__).resolve().parent.parent
+    repo = qgis_dir.parent
+    out_dir = (qgis_dir / args.out).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for name in PLUGINS:
-        plugin_dir = repo / "qgis" / name
+        plugin_dir = qgis_dir / name
         if not (plugin_dir / "metadata.txt").is_file():
             print(f"skip {name}: metadata.txt not found")
             continue

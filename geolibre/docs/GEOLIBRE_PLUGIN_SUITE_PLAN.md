@@ -158,17 +158,17 @@ The GeoLibre suite and the QGIS suite live in sibling folders inside
 Remote_Sensing_Crafter/
 ├── README.md
 ├── LICENSE
-├── docs/
-│   └── GEOLIBRE_PLUGIN_SUITE_PLAN.md
-├── scripts/
-│   └── package_plugins.py      # builds installable QGIS ZIPs
 ├── qgis/                       # QGIS plugin suite
+│   ├── scripts/
+│   │   └── package_plugins.py  # builds installable QGIS ZIPs
 │   ├── PixelCraft/             # QGIS plugin
 │   ├── GridCraft/              # QGIS plugin
 │   ├── FlickerCraft/           # QGIS plugin
 │   ├── MarkerCraft/            # QGIS plugin
 │   └── ProjectCraft/           # QGIS plugin
 └── geolibre/                   # GeoLibre suite, all v1.0.0
+    ├── docs/
+    │   └── GEOLIBRE_PLUGIN_SUITE_PLAN.md
     ├── package.json
     ├── tsconfig.json
     ├── README.md
@@ -617,7 +617,7 @@ The suite README and each plugin README describe the actual code. Keep them curr
 - [x] Add an MIT `LICENSE` and a license section to every plugin.
 - [x] Restructure the repository as the five-plugin Craft suite.
 - [x] Add a suite README and per-plugin READMEs.
-- [x] Add `scripts/package_plugins.py` for installable ZIPs.
+- [x] Add `qgis/scripts/package_plugins.py` for installable ZIPs.
 - [x] Add the GeoLibre suite, install scripts, and test project.
 - [x] Add unit, smoke, and jsdom load tests.
 - [ ] Add screenshots/GIFs of each dock and the main dialogs.
@@ -630,5 +630,5 @@ The suite README and each plugin README describe the actual code. Keep them curr
 1. **Manual desktop pass** - install GeoLibre Desktop, run `npm run install:desktop`, open `examples/craft-test.geolibre`, and exercise each panel. `npm run launch` opens it when the executable is discoverable.
 2. **Capture screenshots/GIFs** for the suite README and registry entry.
 3. **Publish** the five zips plus `SHA256SUMS.txt` and a registry entry.
-4. **Keep the QGIS suite healthy** - package with `python scripts/package_plugins.py` and smoke-test in QGIS.
+4. **Keep the QGIS suite healthy** - package with `python qgis/scripts/package_plugins.py` and smoke-test in QGIS.
 5. **Consider a write bridge** (`pixelcraft-raster-io`) only after the reading/planning workflow has users.

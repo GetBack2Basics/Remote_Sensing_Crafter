@@ -1,0 +1,680 @@
+{
+  "geolibre/examples/aviris-dnbr-grid-review.geolibre.json": {
+    "mtime": 1796343584.6604712,
+    "seen": 1796423309.7980735,
+    "ast_hash": "60dd850d7fe26f6cba6713f61f0e116c",
+    "semantic_hash": "60dd850d7fe26f6cba6713f61f0e116c"
+  },
+  "geolibre/examples/aviris-dnbr-test.geolibre.json": {
+    "mtime": 1796345160.9228568,
+    "seen": 1796423309.7980735,
+    "ast_hash": "60dd850d7fe26f6cba6713f61f0e116c",
+    "semantic_hash": "60dd850d7fe26f6cba6713f61f0e116c"
+  },
+  "geolibre/flickercraft/index.ts": {
+    "mtime": 1796340336.6930826,
+    "seen": 1796423309.7980735,
+    "ast_hash": "881f857105ef52ef17867b9777869e23",
+    "semantic_hash": "881f857105ef52ef17867b9777869e23"
+  },
+  "geolibre/flickercraft/plugin.json": {
+    "mtime": 1796340336.6966639,
+    "seen": 1796423309.7980735,
+    "ast_hash": "2fbf4877d4e65eb7507fe508101edae9",
+    "semantic_hash": "2fbf4877d4e65eb7507fe508101edae9"
+  },
+  "geolibre/gridcraft/index.ts": {
+    "mtime": 1796340336.6966639,
+    "seen": 1796423309.7980735,
+    "ast_hash": "2e08d4c3c915a86cf360f6de8623d706",
+    "semantic_hash": "2e08d4c3c915a86cf360f6de8623d706"
+  },
+  "geolibre/gridcraft/plugin.json": {
+    "mtime": 1796340336.6966639,
+    "seen": 1796423309.7980735,
+    "ast_hash": "f49be198d65dabe302bfcd9cabb45f93",
+    "semantic_hash": "f49be198d65dabe302bfcd9cabb45f93"
+  },
+  "geolibre/markercraft/index.ts": {
+    "mtime": 1796340336.6966639,
+    "seen": 1796423309.7980735,
+    "ast_hash": "083c1c4cfe64da69efde626ff9b6c87a",
+    "semantic_hash": "083c1c4cfe64da69efde626ff9b6c87a"
+  },
+  "geolibre/markercraft/plugin.json": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "64347b8c4beea1146fcdb56b4496f5b2",
+    "semantic_hash": "64347b8c4beea1146fcdb56b4496f5b2"
+  },
+  "geolibre/package.json": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "239e66a5361593b088c57b56073b294d",
+    "semantic_hash": "239e66a5361593b088c57b56073b294d"
+  },
+  "geolibre/pixelcraft/index.ts": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "838a80a86c2c17831d8fe0acf5067bc5",
+    "semantic_hash": "838a80a86c2c17831d8fe0acf5067bc5"
+  },
+  "geolibre/pixelcraft/plugin.json": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "e8fe30f9f20031ef30c9163d90a73675",
+    "semantic_hash": "e8fe30f9f20031ef30c9163d90a73675"
+  },
+  "geolibre/projectcraft/index.ts": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "002d72ccf877c72e8633ae87c2dbb118",
+    "semantic_hash": "002d72ccf877c72e8633ae87c2dbb118"
+  },
+  "geolibre/projectcraft/plugin.json": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "4bf8219205c56887c08d760196ae6aec",
+    "semantic_hash": "4bf8219205c56887c08d760196ae6aec"
+  },
+  "geolibre/scripts/build.mjs": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "6d238ed69b2ec109848c00aa14759782",
+    "semantic_hash": "6d238ed69b2ec109848c00aa14759782"
+  },
+  "geolibre/scripts/host-loader-test.mjs": {
+    "mtime": 1796340336.7014558,
+    "seen": 1796423309.7980735,
+    "ast_hash": "fe41dc6de907e4fbe859e5583c9193ec",
+    "semantic_hash": "fe41dc6de907e4fbe859e5583c9193ec"
+  },
+  "geolibre/scripts/install-desktop.mjs": {
+    "mtime": 1796340336.7106342,
+    "seen": 1796423309.7980735,
+    "ast_hash": "9fa9bb95439fa0b1db3ad83658f123fe",
+    "semantic_hash": "9fa9bb95439fa0b1db3ad83658f123fe"
+  },
+  "geolibre/scripts/launch-desktop.mjs": {
+    "mtime": 1796340336.7123828,
+    "seen": 1796423309.7980735,
+    "ast_hash": "6787f9d26aadc170de292b0e42d493e3",
+    "semantic_hash": "6787f9d26aadc170de292b0e42d493e3"
+  },
+  "geolibre/scripts/load-test.mjs": {
+    "mtime": 1796340336.7123828,
+    "seen": 1796423309.7980735,
+    "ast_hash": "47c28e26385fd57e6bd307b26e8b7f71",
+    "semantic_hash": "47c28e26385fd57e6bd307b26e8b7f71"
+  },
+  "geolibre/scripts/package.mjs": {
+    "mtime": 1796340336.7123828,
+    "seen": 1796423309.7980735,
+    "ast_hash": "758d891fe2d580257f2c1bd5bd6855de",
+    "semantic_hash": "758d891fe2d580257f2c1bd5bd6855de"
+  },
+  "geolibre/scripts/smoke-test.mjs": {
+    "mtime": 1796340336.7159367,
+    "seen": 1796423309.7980735,
+    "ast_hash": "fc3a1c040915183d9f3192c1b8619b5a",
+    "semantic_hash": "fc3a1c040915183d9f3192c1b8619b5a"
+  },
+  "geolibre/scripts/zip.mjs": {
+    "mtime": 1796340336.7179449,
+    "seen": 1796423309.7980735,
+    "ast_hash": "8f7c77f8fd0d5110488a62efc9e2d9bf",
+    "semantic_hash": "8f7c77f8fd0d5110488a62efc9e2d9bf"
+  },
+  "geolibre/shared/export.ts": {
+    "mtime": 1796340336.7179449,
+    "seen": 1796423309.7980735,
+    "ast_hash": "f49448a6f1ad76f1fcabff69b9ba75aa",
+    "semantic_hash": "f49448a6f1ad76f1fcabff69b9ba75aa"
+  },
+  "geolibre/shared/geo.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "4a83bebd57dcc90fbaed7d4923edeb1a",
+    "semantic_hash": "4a83bebd57dcc90fbaed7d4923edeb1a"
+  },
+  "geolibre/shared/host-api.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "d33e8ede97acdeec154166fcbb4f839d",
+    "semantic_hash": "d33e8ede97acdeec154166fcbb4f839d"
+  },
+  "geolibre/shared/icons.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "aedf4528638ad9ac1752a91c1aa51c8d",
+    "semantic_hash": "aedf4528638ad9ac1752a91c1aa51c8d"
+  },
+  "geolibre/shared/raster.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "70bbe2a030e7d81e56793ff88ade95e9",
+    "semantic_hash": "70bbe2a030e7d81e56793ff88ade95e9"
+  },
+  "geolibre/shared/ui.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b292fb0c88c9531fc6179f68167580f7",
+    "semantic_hash": "b292fb0c88c9531fc6179f68167580f7"
+  },
+  "geolibre/test/core.test.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "d3a2a50446356281ce33440a07c6b839",
+    "semantic_hash": "d3a2a50446356281ce33440a07c6b839"
+  },
+  "geolibre/test/plugins.test.ts": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "57e8197d47df063d78cc992598af9849",
+    "semantic_hash": "57e8197d47df063d78cc992598af9849"
+  },
+  "geolibre/tsconfig.json": {
+    "mtime": 1796340336.7210617,
+    "seen": 1796423309.7980735,
+    "ast_hash": "c87c592a4bb8294873564eced719f484",
+    "semantic_hash": "c87c592a4bb8294873564eced719f484"
+  },
+  "qgis/FlickerCraft/__init__.py": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "e08c3fa72010d757e15d4309fff4fdc3",
+    "semantic_hash": "e08c3fa72010d757e15d4309fff4fdc3"
+  },
+  "qgis/FlickerCraft/flicker_dialog.py": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "256458fdcfecf19c6f75b7143aad5b87",
+    "semantic_hash": "256458fdcfecf19c6f75b7143aad5b87"
+  },
+  "qgis/FlickerCraft/flicker_filter.py": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "870fa996dbaa32570bf73bab03e4c55e",
+    "semantic_hash": "870fa996dbaa32570bf73bab03e4c55e"
+  },
+  "qgis/FlickerCraft/flicker_fix.py": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a796793b556aa99d05a43683e3073d8a",
+    "semantic_hash": "a796793b556aa99d05a43683e3073d8a"
+  },
+  "qgis/FlickerCraft/flicker_settings.json": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "ec6e9bf36f938b40ba06a2f4a2b474d2",
+    "semantic_hash": "ec6e9bf36f938b40ba06a2f4a2b474d2"
+  },
+  "qgis/FlickerCraft/flickercraft.py": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "52f2ddaa2343d5cd2a20259a1e397834",
+    "semantic_hash": "52f2ddaa2343d5cd2a20259a1e397834"
+  },
+  "qgis/FlickerCraft/io_handler.py": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "c6a07cf8865fbbd90bdb56bfcad4ce17",
+    "semantic_hash": "c6a07cf8865fbbd90bdb56bfcad4ce17"
+  },
+  "qgis/FlickerCraft/layer_settings_dialog.py": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "8ca0877279010e5025590f01206a19f6",
+    "semantic_hash": "8ca0877279010e5025590f01206a19f6"
+  },
+  "qgis/FlickerCraft/layer_widget_initializer.py": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "98188e710bbf78fcc0359c175689a810",
+    "semantic_hash": "98188e710bbf78fcc0359c175689a810"
+  },
+  "qgis/FlickerCraft/menu.py": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "29a8cdd99c9ea60b2156be847bcf044a",
+    "semantic_hash": "29a8cdd99c9ea60b2156be847bcf044a"
+  },
+  "qgis/FlickerCraft/settings_manager.py": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a0ab1dab3eb208d53fa1b6b722025a10",
+    "semantic_hash": "a0ab1dab3eb208d53fa1b6b722025a10"
+  },
+  "qgis/FlickerCraft/utils.py": {
+    "mtime": 1796340336.7429237,
+    "seen": 1796423309.7980735,
+    "ast_hash": "cc97fbe84e7f2049f9c84242b2df109b",
+    "semantic_hash": "cc97fbe84e7f2049f9c84242b2df109b"
+  },
+  "qgis/GridCraft/__init__.py": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "8804b20ed772bc56197bac27b8b94a6b",
+    "semantic_hash": "8804b20ed772bc56197bac27b8b94a6b"
+  },
+  "qgis/GridCraft/grid_calculator.py": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "740ce0f3bb7e8ddce8a289a4b6f34825",
+    "semantic_hash": "740ce0f3bb7e8ddce8a289a4b6f34825"
+  },
+  "qgis/GridCraft/grid_creator.py": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "017a5a1ddec6c93cca3e0fbcf14a54f6",
+    "semantic_hash": "017a5a1ddec6c93cca3e0fbcf14a54f6"
+  },
+  "qgis/GridCraft/gridcraft.py": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "28e35dd4ba6e782e3515e0a22c3bbe26",
+    "semantic_hash": "28e35dd4ba6e782e3515e0a22c3bbe26"
+  },
+  "qgis/GridCraft/metadata_helper.py": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "dbfc9250dc0280478bef8c9dbd0f38ef",
+    "semantic_hash": "dbfc9250dc0280478bef8c9dbd0f38ef"
+  },
+  "qgis/GridCraft/resources_rc.py": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "24a6447e55910b23b081e456b134a8c1",
+    "semantic_hash": "24a6447e55910b23b081e456b134a8c1"
+  },
+  "qgis/GridCraft/settings.json": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "be3f9740cf1bee51e0932f93bb9e2e10",
+    "semantic_hash": "be3f9740cf1bee51e0932f93bb9e2e10"
+  },
+  "qgis/GridCraft/settings_manager.py": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "83e6e339e28644904beadb20f0aff749",
+    "semantic_hash": "83e6e339e28644904beadb20f0aff749"
+  },
+  "qgis/GridCraft/ui_handler.py": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "ef2bf8216e030a573b5fde5e1cc4849a",
+    "semantic_hash": "ef2bf8216e030a573b5fde5e1cc4849a"
+  },
+  "qgis/MarkerCraft/__init__.py": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "2cc7e886b4602f64bd2e05c7943ede50",
+    "semantic_hash": "2cc7e886b4602f64bd2e05c7943ede50"
+  },
+  "qgis/MarkerCraft/coordinate_utils.py": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a4e32d89dcedc305b7635fa68e855483",
+    "semantic_hash": "a4e32d89dcedc305b7635fa68e855483"
+  },
+  "qgis/MarkerCraft/feature_manager.py": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "ee752648b11bb6e5fd1eecf5420c9307",
+    "semantic_hash": "ee752648b11bb6e5fd1eecf5420c9307"
+  },
+  "qgis/MarkerCraft/google_earth.py": {
+    "mtime": 1796340336.759591,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b24d2d7dc8ce93953ae6fc433ef920c2",
+    "semantic_hash": "b24d2d7dc8ce93953ae6fc433ef920c2"
+  },
+  "qgis/MarkerCraft/map_tool.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b523c9573650e81ea977988b28178b16",
+    "semantic_hash": "b523c9573650e81ea977988b28178b16"
+  },
+  "qgis/MarkerCraft/marker.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "0bcf522df1e2b6f46a16d5b947c3d613",
+    "semantic_hash": "0bcf522df1e2b6f46a16d5b947c3d613"
+  },
+  "qgis/MarkerCraft/plugin_main.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "d3905e87aa3613f6471b31eaa997f18e",
+    "semantic_hash": "d3905e87aa3613f6471b31eaa997f18e"
+  },
+  "qgis/MarkerCraft/send2ge.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a301ae49ce9b954c663907ff09435a7d",
+    "semantic_hash": "a301ae49ce9b954c663907ff09435a7d"
+  },
+  "qgis/MarkerCraft/settings.json": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a42aebcc0c9964c52ec733c0c65e9672",
+    "semantic_hash": "a42aebcc0c9964c52ec733c0c65e9672"
+  },
+  "qgis/MarkerCraft/settings_manager.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a7d4e9eb8479cad191b639453f20a81c",
+    "semantic_hash": "a7d4e9eb8479cad191b639453f20a81c"
+  },
+  "qgis/MarkerCraft/settings_ui.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "93c6c4cd4e5ceb7fd6e87adeae0d65d1",
+    "semantic_hash": "93c6c4cd4e5ceb7fd6e87adeae0d65d1"
+  },
+  "qgis/MarkerCraft/ui_manager.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "5ae2dc61fb38b11da51560a1969754bb",
+    "semantic_hash": "5ae2dc61fb38b11da51560a1969754bb"
+  },
+  "qgis/PixelCraft/__init__.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "7eef4c9febc177157f543dbc2acbdfcf",
+    "semantic_hash": "7eef4c9febc177157f543dbc2acbdfcf"
+  },
+  "qgis/PixelCraft/functions/pc_add_selections.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "0d2c1409710efa9561708c62224d6694",
+    "semantic_hash": "0d2c1409710efa9561708c62224d6694"
+  },
+  "qgis/PixelCraft/functions/pc_apply_codes.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "e0c6736e5a2ca65f1aaa8bec12e37dbd",
+    "semantic_hash": "e0c6736e5a2ca65f1aaa8bec12e37dbd"
+  },
+  "qgis/PixelCraft/functions/pc_batch_edit.py": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "9279d23536408a3d9cf8c1ce1a7214c6",
+    "semantic_hash": "9279d23536408a3d9cf8c1ce1a7214c6"
+  },
+  "qgis/PixelCraft/functions/pc_difference_calc.py": {
+    "mtime": 1796340336.7752407,
+    "seen": 1796423309.7980735,
+    "ast_hash": "41fbde0fe153d5c8404a67c172b0b1ff",
+    "semantic_hash": "41fbde0fe153d5c8404a67c172b0b1ff"
+  },
+  "qgis/PixelCraft/functions/pc_inspector.py": {
+    "mtime": 1796340336.7752407,
+    "seen": 1796423309.7980735,
+    "ast_hash": "8002bdb9faf7cd280ee5e7a028a981c1",
+    "semantic_hash": "8002bdb9faf7cd280ee5e7a028a981c1"
+  },
+  "qgis/PixelCraft/functions/pc_restore.py": {
+    "mtime": 1796340336.7752407,
+    "seen": 1796423309.7980735,
+    "ast_hash": "559635747b9d7c1b16c936b24a8500f3",
+    "semantic_hash": "559635747b9d7c1b16c936b24a8500f3"
+  },
+  "qgis/PixelCraft/functions/pc_trace_pixel.py": {
+    "mtime": 1796340336.7752407,
+    "seen": 1796423309.7980735,
+    "ast_hash": "81404b6e24b6e48307b3ee0213a29493",
+    "semantic_hash": "81404b6e24b6e48307b3ee0213a29493"
+  },
+  "qgis/PixelCraft/functions/pc_utils.py": {
+    "mtime": 1796340336.7752407,
+    "seen": 1796423309.7980735,
+    "ast_hash": "5b176ac01e2e5a9c94e5d933edaf6eb7",
+    "semantic_hash": "5b176ac01e2e5a9c94e5d933edaf6eb7"
+  },
+  "qgis/PixelCraft/pc_config.py": {
+    "mtime": 1796340336.7827744,
+    "seen": 1796423309.7980735,
+    "ast_hash": "e98ca016007f025c112e97acc941138b",
+    "semantic_hash": "e98ca016007f025c112e97acc941138b"
+  },
+  "qgis/PixelCraft/pc_plugin.py": {
+    "mtime": 1796340336.7854664,
+    "seen": 1796423309.7980735,
+    "ast_hash": "d3abae0a0bfac0599201d9f7206725bb",
+    "semantic_hash": "d3abae0a0bfac0599201d9f7206725bb"
+  },
+  "qgis/PixelCraft/pc_settings.json": {
+    "mtime": 1796340336.7864735,
+    "seen": 1796423309.7980735,
+    "ast_hash": "6e7cd2c1935313cd0c587650bc0989a3",
+    "semantic_hash": "6e7cd2c1935313cd0c587650bc0989a3"
+  },
+  "qgis/PixelCraft/pc_watch.py": {
+    "mtime": 1796340336.7864735,
+    "seen": 1796423309.7980735,
+    "ast_hash": "69ab8d74995cab259ac6a694a055d074",
+    "semantic_hash": "69ab8d74995cab259ac6a694a055d074"
+  },
+  "qgis/PixelCraft/ui/pc_dock.py": {
+    "mtime": 1796340336.7864735,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b6fdb670eef0f058d6905c696514c225",
+    "semantic_hash": "b6fdb670eef0f058d6905c696514c225"
+  },
+  "qgis/PixelCraft/ui/pc_settings_dialog.py": {
+    "mtime": 1796340336.789502,
+    "seen": 1796423309.7980735,
+    "ast_hash": "2836093c56a5822a70fbc2aa5f92fa3e",
+    "semantic_hash": "2836093c56a5822a70fbc2aa5f92fa3e"
+  },
+  "qgis/ProjectCraft/__init__.py": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "38a3c5e0c904cedc10147bd82eb97f35",
+    "semantic_hash": "38a3c5e0c904cedc10147bd82eb97f35"
+  },
+  "qgis/ProjectCraft/add_layers_to_project.py": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "32cf4bb20091926a7db1c068344eb15a",
+    "semantic_hash": "32cf4bb20091926a7db1c068344eb15a"
+  },
+  "qgis/ProjectCraft/build_json.py": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "ee488e5b65316a67c7322a9383d2ff6d",
+    "semantic_hash": "ee488e5b65316a67c7322a9383d2ff6d"
+  },
+  "qgis/ProjectCraft/debug_window.py": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "29e9d1e84f51a1bf5b9d519c58680457",
+    "semantic_hash": "29e9d1e84f51a1bf5b9d519c58680457"
+  },
+  "qgis/ProjectCraft/layer_list.json": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b8e1e99c0cb44baec949457e3bb007bf",
+    "semantic_hash": "b8e1e99c0cb44baec949457e3bb007bf"
+  },
+  "qgis/ProjectCraft/layer_manager.py": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "52095f187788957246f817184f3be966",
+    "semantic_hash": "52095f187788957246f817184f3be966"
+  },
+  "qgis/ProjectCraft/path_utils.py": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "451d4497d6688bec891a5f58c060047c",
+    "semantic_hash": "451d4497d6688bec891a5f58c060047c"
+  },
+  "qgis/ProjectCraft/plugin.py": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "79fff94bfc76748ecdfa6ee56fc7916f",
+    "semantic_hash": "79fff94bfc76748ecdfa6ee56fc7916f"
+  },
+  "qgis/ProjectCraft/plugin_main.py": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "8bb31cca86083a345e7cad340e43769e",
+    "semantic_hash": "8bb31cca86083a345e7cad340e43769e"
+  },
+  "qgis/ProjectCraft/plugin_settings.json": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "a91bcdb94a6aec18e16d8b969aad1e83",
+    "semantic_hash": "a91bcdb94a6aec18e16d8b969aad1e83"
+  },
+  "qgis/ProjectCraft/readme_editor.py": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "ba51abb19b48b7ec1c316e5dafaaf0b9",
+    "semantic_hash": "ba51abb19b48b7ec1c316e5dafaaf0b9"
+  },
+  "qgis/ProjectCraft/save_themes.py": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b15b6be51b6daeb6f4415e8377e4125b",
+    "semantic_hash": "b15b6be51b6daeb6f4415e8377e4125b"
+  },
+  "qgis/ProjectCraft/show_debug.py": {
+    "mtime": 1796340336.8069036,
+    "seen": 1796423309.7980735,
+    "ast_hash": "14f5c6ac1a6d2ff0422c4f5b5b1a0459",
+    "semantic_hash": "14f5c6ac1a6d2ff0422c4f5b5b1a0459"
+  },
+  "qgis/ProjectCraft/theme_manager.py": {
+    "mtime": 1796340336.8069036,
+    "seen": 1796423309.7980735,
+    "ast_hash": "c7078d5768f8734ea721ca02bc561b32",
+    "semantic_hash": "c7078d5768f8734ea721ca02bc561b32"
+  },
+  "scripts/package_plugins.py": {
+    "mtime": 1796340336.8069036,
+    "seen": 1796423309.7980735,
+    "ast_hash": "deb9a233f9c2a7355390a08d19b38138",
+    "semantic_hash": "deb9a233f9c2a7355390a08d19b38138"
+  },
+  "README.md": {
+    "mtime": 1796340336.6853251,
+    "seen": 1796423309.7980735,
+    "ast_hash": "6c4dc4f55d3b8ef4b7d68bec19f0c69a",
+    "semantic_hash": "6c4dc4f55d3b8ef4b7d68bec19f0c69a"
+  },
+  "docs/GEOLIBRE_PLUGIN_SUITE_PLAN.md": {
+    "mtime": 1796340336.6910758,
+    "seen": 1796423309.7980735,
+    "ast_hash": "d2e10ce2466062fe9e04f44223fb0324",
+    "semantic_hash": "d2e10ce2466062fe9e04f44223fb0324"
+  },
+  "geolibre/README.md": {
+    "mtime": 1796342916.000107,
+    "seen": 1796423309.7980735,
+    "ast_hash": "83302c4153d30b02f3b40545ab89f7c5",
+    "semantic_hash": "83302c4153d30b02f3b40545ab89f7c5"
+  },
+  "geolibre/examples/AVIRIS-3_TEST_SUMMARY.md": {
+    "mtime": 1796348215.4192674,
+    "seen": 1796423309.7980735,
+    "ast_hash": "2af16b36e58c6406ae9504e7fd9dee0e",
+    "semantic_hash": "2af16b36e58c6406ae9504e7fd9dee0e"
+  },
+  "geolibre/examples/AVIRIS-3_WORKFLOW.md": {
+    "mtime": 1796343617.8833296,
+    "seen": 1796423309.7980735,
+    "ast_hash": "fa583ea195052fe60d377bcc3ec30589",
+    "semantic_hash": "fa583ea195052fe60d377bcc3ec30589"
+  },
+  "qgis/FlickerCraft/README.md": {
+    "mtime": 1796340336.728268,
+    "seen": 1796423309.7980735,
+    "ast_hash": "4c2be3e33e8cc9d2e966af5e0709fa81",
+    "semantic_hash": "4c2be3e33e8cc9d2e966af5e0709fa81"
+  },
+  "qgis/FlickerCraft/metadata.txt": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "3d20e103ebe0870824f4d3c59ee3dfcb",
+    "semantic_hash": "3d20e103ebe0870824f4d3c59ee3dfcb"
+  },
+  "qgis/GridCraft/README.md": {
+    "mtime": 1796340336.7429237,
+    "seen": 1796423309.7980735,
+    "ast_hash": "eaedb5b1a9b2b33f64fe92a8e312c781",
+    "semantic_hash": "eaedb5b1a9b2b33f64fe92a8e312c781"
+  },
+  "qgis/GridCraft/metadata.txt": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "2ccd95c7ac2fc238687d9ad2055c6b66",
+    "semantic_hash": "2ccd95c7ac2fc238687d9ad2055c6b66"
+  },
+  "qgis/MarkerCraft/README.md": {
+    "mtime": 1796340336.7529743,
+    "seen": 1796423309.7980735,
+    "ast_hash": "ad90df0b5a8d822a56b99bddb6a9e8e0",
+    "semantic_hash": "ad90df0b5a8d822a56b99bddb6a9e8e0"
+  },
+  "qgis/MarkerCraft/metadata.txt": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "5a07044f14bb64397a9987d401492907",
+    "semantic_hash": "5a07044f14bb64397a9987d401492907"
+  },
+  "qgis/PixelCraft/README.md": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "0afd75300d1da8d6832202415711fd6f",
+    "semantic_hash": "0afd75300d1da8d6832202415711fd6f"
+  },
+  "qgis/PixelCraft/metadata.txt": {
+    "mtime": 1796340336.7827744,
+    "seen": 1796423309.7980735,
+    "ast_hash": "3755ff1e830a4a31bf72c849427e1f1c",
+    "semantic_hash": "3755ff1e830a4a31bf72c849427e1f1c"
+  },
+  "qgis/ProjectCraft/README.md": {
+    "mtime": 1796340336.7910604,
+    "seen": 1796423309.7980735,
+    "ast_hash": "7c8073ce2032b922d84e84ff2bebf0da",
+    "semantic_hash": "7c8073ce2032b922d84e84ff2bebf0da"
+  },
+  "qgis/ProjectCraft/metadata.txt": {
+    "mtime": 1796340336.8014421,
+    "seen": 1796423309.7980735,
+    "ast_hash": "f7e248016603d95085e75247381ac460",
+    "semantic_hash": "f7e248016603d95085e75247381ac460"
+  },
+  "qgis/FlickerCraft/icon.png": {
+    "mtime": 1796340336.7357626,
+    "seen": 1796423309.7980735,
+    "ast_hash": "7d45a8ca8a4b1bb8c92073004bebdf80",
+    "semantic_hash": "7d45a8ca8a4b1bb8c92073004bebdf80"
+  },
+  "qgis/GridCraft/icon.png": {
+    "mtime": 1796340336.7439306,
+    "seen": 1796423309.7980735,
+    "ast_hash": "7e5f643baaa5d2b7b51a0e61f2fbe403",
+    "semantic_hash": "7e5f643baaa5d2b7b51a0e61f2fbe403"
+  },
+  "qgis/MarkerCraft/icon.png": {
+    "mtime": 1796340336.7610974,
+    "seen": 1796423309.7980735,
+    "ast_hash": "9a431dc0126d4883abfffd4fc3da8e0d",
+    "semantic_hash": "9a431dc0126d4883abfffd4fc3da8e0d"
+  },
+  "qgis/PixelCraft/icon.png": {
+    "mtime": 1796340336.7827744,
+    "seen": 1796423309.7980735,
+    "ast_hash": "0ea83997f9c4870870203ab2a9ade43e",
+    "semantic_hash": "0ea83997f9c4870870203ab2a9ade43e"
+  },
+  "qgis/ProjectCraft/icon.png": {
+    "mtime": 1796340336.7916005,
+    "seen": 1796423309.7980735,
+    "ast_hash": "b3be14f2d3925aaf10fcc5dfa3fdb424",
+    "semantic_hash": "b3be14f2d3925aaf10fcc5dfa3fdb424"
+  }
+}

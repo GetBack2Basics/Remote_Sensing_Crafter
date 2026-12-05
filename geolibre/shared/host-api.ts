@@ -54,6 +54,7 @@ export interface MapClickEvent {
 export interface MapLike {
   on(type: "click", handler: (event: MapClickEvent) => void): unknown;
   off(type: "click", handler: (event: MapClickEvent) => void): unknown;
+  once?(type: "moveend", handler: () => void): unknown;
   getCanvas?(): HTMLCanvasElement;
 }
 
@@ -85,18 +86,22 @@ export interface ToolbarMenu {
 }
 
 export interface CogOptions {
-  band?: number;
-  rescale?: [number, number] | null;
-  colormap?: string | null;
-  nodata?: number | null;
+  bands?: string;
+  rescaleMin?: number;
+  rescaleMax?: number;
+  colormap?: string;
+  nodata?: number;
   opacity?: number;
+  zoomTo?: boolean;
 }
 
 export interface TileOptions {
+  tileSize?: number;
   attribution?: string;
   minZoom?: number;
   maxZoom?: number;
   opacity?: number;
+  bounds?: LngLatBounds;
 }
 
 export interface WmsOptions {

@@ -8,8 +8,14 @@
  */
 
 import manifest from "./plugin.json";
-import type { AppAPI, GeoLibrePlugin, LayerSummary } from "../shared/host-api";
+import type { AppAPI, GeoLibrePlugin, LayerSummary, LngLatBounds } from "../shared/host-api";
 import { ICON_GRID } from "../shared/icons";
+import {
+  clearGridCreated,
+  publishGridCreated,
+  subscribeProjectDefaults,
+  type ProjectDefaultsEvent,
+} from "../shared/bus";
 import {
   button,
   checkbox,
@@ -19,6 +25,7 @@ import {
   mountPanel,
   note,
   numberInput,
+  panelStillMounted,
   row,
   section,
   select,
@@ -56,6 +63,7 @@ interface Mounted {
 }
 
 const PANEL_ID = "gridcraft-panel";
+const PANEL_TITLE = "GridCraft";
 const VIEW_SOURCE = "__view__";
 
 const state: GridState = {
@@ -69,14 +77,57 @@ const state: GridState = {
 
 let app: AppAPI | null = null;
 let disposePanel: (() => void) | null = null;
+let disposeDefaults: (() => void) | null = null;
 let mounted: Mounted | null = null;
+let knownBounds: Record<string, LngLatBounds> = {};
 
-function layers(): LayerSummary[] {
-  return app?.listLayers?.() ?? [];
+function applyProjectDefaults(payload: ProjectDefaultsEvent): void {
+  if (payload.layerBoundsById) {
+    knownBounds = { ...knownBounds, ...payload.layerBoundsById };
+  }
+  const defaults = payload.defaults.gridcraft;
+  if (!defaults) return;
+  if (typeof defaults.cellValue === "number" && defaults.cellValue > 0) {
+    state.cellValue = defaults.cellValue;
+  }
+  if (defaults.unit === "m" || defaults.unit === "km" || defaults.unit === "deg") {
+    state.unit = defaults.unit;
+  }
+  if (typeof defaults.scale === "number" && defaults.scale >= 1) {
+    state.scale = defaults.scale;
+  }
+  if (
+    defaults.labelStyle === "alphanumeric" ||
+    defaults.labelStyle === "numeric" ||
+    defaults.labelStyle === "rowcol"
+  ) {
+    state.labelStyle = defaults.labelStyle;
+  }
+  if (typeof defaults.addLabels === "boolean") {
+    state.addLabels = defaults.addLabels;
+  }
+  if (typeof defaults.source === "string") {
+    if (defaults.source === VIEW_SOURCE) {
+      state.sourceId = VIEW_SOURCE;
+    } else {
+      const resolved =
+        payload.layerIdsByName[defaults.source] ??
+        layers().find((layer) => layer.name === defaults.source)?.id;
+      if (resolved) state.sourceId = resolved;
+    }
+  }
+  if (
+    mounted &&
+    panelStillMounted(mounted.container, PANEL_TITLE, app?.getActiveRightPanel?.(), PANEL_ID)
+  ) {
+    mount(mounted.container);
+  }
 }
 
-function vectorLayers(): LayerSummary[] {
-  return layers().filter((layer) => layer.type === "geojson");
+function layers(): LayerSummary[] {
+  return (app?.listLayers?.() ?? []).filter(
+    (layer) => layer.name !== "MarkerCraft Active" && layer.name !== "MarkerCraft Reviewed",
+  );
 }
 
 function fillSelect(
@@ -98,7 +149,9 @@ function refreshSources(): void {
   if (!mounted) return;
   const options = [
     { value: VIEW_SOURCE, label: "Current map view" },
-    ...vectorLayers().map((layer) => ({ value: layer.id, label: layer.name })),
+    ...layers()
+      .filter((layer) => layer.name !== "MarkerCraft Active" && layer.name !== "MarkerCraft Reviewed")
+      .map((layer) => ({ value: layer.id, label: `${layer.name} (${layer.type})` })),
   ];
   fillSelect(mounted.sourceSelect, options, state.sourceId);
   if (!options.some((option) => option.value === state.sourceId)) {
@@ -113,11 +166,33 @@ function cellSizeDegrees(): number {
   return metresToDegrees(state.cellValue);
 }
 
-function sourceBounds(): [number, number, number, number] | null {
+function syncSourceBounds(): LngLatBounds | null {
   if (!app) return null;
   if (state.sourceId === VIEW_SOURCE) return app.getViewBounds?.() ?? null;
   const features = app.getLayerFeatures?.(state.sourceId) ?? [];
-  return boundsOf(features);
+  if (features.length > 0) return boundsOf(features);
+  return knownBounds[state.sourceId] ?? null;
+}
+
+async function asyncFitSourceBounds(): Promise<LngLatBounds | null> {
+  if (!app || state.sourceId === VIEW_SOURCE) return null;
+  if (!app.fitLayer?.(state.sourceId)) return null;
+  const map = app.getMap?.();
+  if (map?.once) {
+    await new Promise<void>((resolve) => {
+      let done = false;
+      const finish = (): void => {
+        if (done) return;
+        done = true;
+        resolve();
+      };
+      map.once?.("moveend", finish);
+      setTimeout(finish, 600);
+    });
+  } else {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  return app.getViewBounds?.() ?? null;
 }
 
 function applyScale(): void {
@@ -134,18 +209,8 @@ function applyScale(): void {
   );
 }
 
-function createGrid(): void {
+function buildAndAddGrid(bounds: LngLatBounds): void {
   if (!app || !mounted) return;
-  const bounds = sourceBounds();
-  if (!bounds) {
-    mounted.parts.setStatus(
-      state.sourceId === VIEW_SOURCE
-        ? "No map view available on this renderer."
-        : "The selected layer has no geometry to bound.",
-      "err",
-    );
-    return;
-  }
 
   const cellSize = cellSizeDegrees();
   const grid = buildGrid({
@@ -164,6 +229,7 @@ function createGrid(): void {
 
   const name = `GridCraft ${grid.cols}×${grid.rows}`;
   const layerId = app.addGeoJsonLayer(name, grid.collection);
+  publishGridCreated(layerId);
   let labelId = "";
   if (state.addLabels) {
     labelId = app.addGeoJsonLayer(`${name} labels`, labelPoints(grid));
@@ -180,9 +246,14 @@ function createGrid(): void {
         name: "GridCraft cells",
         layers: [
           {
-            id: "gridcraft-cells",
+            id: "gridcraft-cells-fill",
+            type: "fill",
+            paint: { "fill-color": "#0f766e", "fill-opacity": 0 },
+          },
+          {
+            id: "gridcraft-cells-line",
             type: "line",
-            paint: { "line-color": "#0f766e", "line-width": 0.8, "line-opacity": 0.8 },
+            paint: { "line-color": "#0f766e", "line-width": 1, "line-opacity": 0.85 },
           },
         ],
       }),
@@ -236,9 +307,31 @@ function createGrid(): void {
   app.fitLayer?.(layerId);
 }
 
+function createGrid(): void {
+  if (!app || !mounted) return;
+  const syncBounds = syncSourceBounds();
+  if (syncBounds) {
+    buildAndAddGrid(syncBounds);
+    return;
+  }
+  if (state.sourceId === VIEW_SOURCE) {
+    mounted.parts.setStatus("No map view available on this renderer.", "err");
+    return;
+  }
+  mounted.parts.setStatus("Resolving layer extent…", "busy");
+  void asyncFitSourceBounds().then((fittedBounds) => {
+    if (!mounted) return;
+    if (!fittedBounds) {
+      mounted.parts.setStatus("Could not resolve an extent for the selected layer.", "err");
+      return;
+    }
+    buildAndAddGrid(fittedBounds);
+  });
+}
+
 function mount(container: HTMLElement): void {
   const parts = mountPanel(container, {
-    title: "GridCraft",
+    title: PANEL_TITLE,
     tagline: "Build a labelled reference grid from a layer extent or the current view.",
     badge: "v" + manifest.version,
   });
@@ -331,17 +424,27 @@ export const plugin: GeoLibrePlugin = {
       title: manifest.name,
       icon: ICON_GRID,
       defaultWidth: 340,
-      render: (container) => mount(container),
+      render: (container) => {
+        mount(container);
+        return () => {
+          if (mounted?.container === container) mounted = null;
+        };
+      },
     }) ?? null;
     if (!disposePanel) return false;
+    disposeDefaults = subscribeProjectDefaults(applyProjectDefaults);
     host.openRightPanel?.(PANEL_ID);
   },
   deactivate(host) {
+    disposeDefaults?.();
+    disposeDefaults = null;
     disposePanel?.();
     disposePanel = null;
     host.unregisterRightPanel?.(PANEL_ID);
     mounted = null;
     app = null;
+    knownBounds = {};
+    clearGridCreated();
   },
   getProjectState() {
     return { ...state };
@@ -355,7 +458,12 @@ export const plugin: GeoLibrePlugin = {
     if (next.labelStyle) state.labelStyle = next.labelStyle;
     if (typeof next.scale === "number") state.scale = next.scale;
     if (typeof next.addLabels === "boolean") state.addLabels = next.addLabels;
-    if (mounted) mount(mounted.container);
+    if (
+      mounted &&
+      panelStillMounted(mounted.container, PANEL_TITLE, app?.getActiveRightPanel?.(), PANEL_ID)
+    ) {
+      mount(mounted.container);
+    }
     return true;
   },
 };

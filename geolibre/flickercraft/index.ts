@@ -9,6 +9,7 @@
 import manifest from "./plugin.json";
 import type { AppAPI, GeoLibrePlugin, LayerSummary } from "../shared/host-api";
 import { ICON_FLICKER } from "../shared/icons";
+import { subscribeProjectDefaults, type ProjectDefaultsEvent } from "../shared/bus";
 import {
   button,
   checkbox,
@@ -18,6 +19,7 @@ import {
   mountPanel,
   note,
   numberInput,
+  panelStillMounted,
   row,
   section,
   select,
@@ -43,6 +45,7 @@ interface Mounted {
 }
 
 const PANEL_ID = "flickercraft-panel";
+const PANEL_TITLE = "FlickerCraft";
 
 const state: FlickerState = {
   selectedIds: [],
@@ -52,7 +55,36 @@ const state: FlickerState = {
 
 let app: AppAPI | null = null;
 let disposePanel: (() => void) | null = null;
+let disposeDefaults: (() => void) | null = null;
 let mounted: Mounted | null = null;
+
+function applyProjectDefaults(payload: ProjectDefaultsEvent): void {
+  const defaults = payload.defaults.flickercraft;
+  if (!defaults) return;
+  const available = layers();
+  const availableIds = new Set(available.map((layer) => layer.id));
+  if (Array.isArray(defaults.layers)) {
+    const resolved = defaults.layers
+      .map(
+        (name) =>
+          payload.layerIdsByName[name] ?? available.find((layer) => layer.name === name)?.id,
+      )
+      .filter((id): id is string => Boolean(id && availableIds.has(id)));
+    if (resolved.length > 0) state.selectedIds = resolved;
+  }
+  if (typeof defaults.intervalMs === "number" && Number.isFinite(defaults.intervalMs)) {
+    state.intervalMs = Math.max(50, Math.round(defaults.intervalMs));
+  }
+  if (defaults.mode === "cycle" || defaults.mode === "blink") {
+    state.mode = defaults.mode;
+  }
+  if (
+    mounted &&
+    panelStillMounted(mounted.container, PANEL_TITLE, app?.getActiveRightPanel?.(), PANEL_ID)
+  ) {
+    mount(mounted.container);
+  }
+}
 let timer: ReturnType<typeof setInterval> | null = null;
 let running = false;
 let index = 0;
@@ -60,7 +92,9 @@ let originalVisibility = new Map<string, boolean>();
 let keyHandler: ((event: KeyboardEvent) => void) | null = null;
 
 function layers(): LayerSummary[] {
-  return app?.listLayers?.() ?? [];
+  return (app?.listLayers?.() ?? []).filter(
+    (layer) => layer.name !== "MarkerCraft Active" && layer.name !== "MarkerCraft Reviewed",
+  );
 }
 
 function selectedLayers(): LayerSummary[] {
@@ -220,7 +254,7 @@ function installKeyboard(): void {
 
 function mount(container: HTMLElement): void {
   const parts = mountPanel(container, {
-    title: "FlickerCraft",
+    title: PANEL_TITLE,
     tagline: "Toggle layers to make differences between dates and classes pop.",
     badge: "v" + manifest.version,
   });
@@ -297,13 +331,21 @@ export const plugin: GeoLibrePlugin = {
       title: manifest.name,
       icon: ICON_FLICKER,
       defaultWidth: 330,
-      render: (container) => mount(container),
+      render: (container) => {
+        mount(container);
+        return () => {
+          if (mounted?.container === container) mounted = null;
+        };
+      },
     }) ?? null;
     if (!disposePanel) return false;
+    disposeDefaults = subscribeProjectDefaults(applyProjectDefaults);
     installKeyboard();
     host.openRightPanel?.(PANEL_ID);
   },
   deactivate(host) {
+    disposeDefaults?.();
+    disposeDefaults = null;
     stop(false);
     if (keyHandler) document.removeEventListener("keydown", keyHandler);
     keyHandler = null;
@@ -324,7 +366,12 @@ export const plugin: GeoLibrePlugin = {
     }
     if (typeof next.intervalMs === "number") state.intervalMs = Math.max(50, next.intervalMs);
     if (next.mode === "cycle" || next.mode === "blink") state.mode = next.mode;
-    if (mounted) mount(mounted.container);
+    if (
+      mounted &&
+      panelStillMounted(mounted.container, manifest.name, app?.getActiveRightPanel?.(), PANEL_ID)
+    ) {
+      mount(mounted.container);
+    }
     return true;
   },
 };

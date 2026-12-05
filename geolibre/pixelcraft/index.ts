@@ -18,6 +18,7 @@ import type {
   MapLike,
 } from "../shared/host-api";
 import { ICON_PIXEL } from "../shared/icons";
+import { subscribeProjectDefaults, type ProjectDefaultsEvent } from "../shared/bus";
 import {
   button,
   divider,
@@ -29,6 +30,7 @@ import {
   mountPanel,
   note,
   numberInput,
+  panelStillMounted,
   row,
   section,
   select,
@@ -64,6 +66,7 @@ interface Mounted {
 }
 
 const PANEL_ID = "pixelcraft-panel";
+const PANEL_TITLE = "PixelCraft";
 const EDIT_LAYER_NAME = "PixelCraft Edits";
 
 const state: PixelState = {
@@ -79,7 +82,36 @@ const state: PixelState = {
 
 let app: AppAPI | null = null;
 let disposePanel: (() => void) | null = null;
+let disposeDefaults: (() => void) | null = null;
 let mounted: Mounted | null = null;
+
+function applyProjectDefaults(payload: ProjectDefaultsEvent): void {
+  const defaults = payload.defaults.pixelcraft;
+  if (!defaults) return;
+  const available = layers();
+  const availableIds = new Set(available.map((layer) => layer.id));
+  const resolveLayer = (name?: string): string | undefined => {
+    if (!name) return undefined;
+    const id = payload.layerIdsByName[name] ?? available.find((layer) => layer.name === name)?.id;
+    return id && availableIds.has(id) ? id : undefined;
+  };
+  const targetId = resolveLayer(defaults.target);
+  if (targetId) state.targetId = targetId;
+  const sourceId = resolveLayer(defaults.source);
+  if (sourceId) state.sourceId = sourceId;
+  if (typeof defaults.band === "number" && Number.isFinite(defaults.band)) {
+    state.band = Math.max(1, Math.round(defaults.band));
+  }
+  if (typeof defaults.toValue === "string") state.toValue = defaults.toValue;
+  if (typeof defaults.status === "string") state.status = defaults.status;
+  if (typeof defaults.note === "string") state.note = defaults.note;
+  if (
+    mounted &&
+    panelStillMounted(mounted.container, PANEL_TITLE, app?.getActiveRightPanel?.(), PANEL_ID)
+  ) {
+    mount(mounted.container);
+  }
+}
 let map: MapLike | null = null;
 let clickHandler: ((event: MapClickEvent) => void) | null = null;
 
@@ -399,7 +431,10 @@ function setClickSampling(enabled: boolean): void {
             ? await samplePixel(app, state.sourceId, lng, lat, state.band)
             : null;
           updateInspector(sample, source);
-          mounted?.parts.setStatus(`Sample at ${lng.toFixed(4)}, ${lat.toFixed(4)}.`, "ok");
+          mounted?.parts.setStatus(
+            sample ? `Sample at ${lng.toFixed(4)}, ${lat.toFixed(4)}.` : "No readable raster window.",
+            sample ? "ok" : "err",
+          );
         } catch (error) {
           mounted?.parts.setStatus(error instanceof Error ? error.message : String(error), "err");
         }
@@ -418,7 +453,7 @@ function setClickSampling(enabled: boolean): void {
 
 function mount(container: HTMLElement): void {
   const parts = mountPanel(container, {
-    title: "PixelCraft",
+    title: PANEL_TITLE,
     tagline: "Inspect rasters and plan edits. GeoLibre reads pixels; Apply exports a recipe.",
     badge: "v" + manifest.version,
   });
@@ -535,7 +570,12 @@ export const plugin: GeoLibrePlugin = {
       title: manifest.name,
       icon: ICON_PIXEL,
       defaultWidth: 360,
-      render: (container) => mount(container),
+      render: (container) => {
+        mount(container);
+        return () => {
+          if (mounted?.container === container) mounted = null;
+        };
+      },
       onClose: () => {
         if (map && clickHandler) map.off("click", clickHandler);
         map = null;
@@ -544,9 +584,12 @@ export const plugin: GeoLibrePlugin = {
       },
     }) ?? null;
     if (!disposePanel) return false;
+    disposeDefaults = subscribeProjectDefaults(applyProjectDefaults);
     host.openRightPanel?.(PANEL_ID);
   },
   deactivate(host) {
+    disposeDefaults?.();
+    disposeDefaults = null;
     if (map && clickHandler) map.off("click", clickHandler);
     map = null;
     clickHandler = null;
@@ -570,7 +613,12 @@ export const plugin: GeoLibrePlugin = {
     if (typeof next.toValue === "string") state.toValue = next.toValue;
     if (typeof next.status === "string") state.status = next.status;
     if (typeof next.note === "string") state.note = next.note;
-    if (mounted) mount(mounted.container);
+    if (
+      mounted &&
+      panelStillMounted(mounted.container, manifest.name, app?.getActiveRightPanel?.(), PANEL_ID)
+    ) {
+      mount(mounted.container);
+    }
     return true;
   },
 };

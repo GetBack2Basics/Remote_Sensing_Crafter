@@ -33,7 +33,7 @@ globalThis.Node = dom.window.Node;
 
 const tick = (ms = 25) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function feature(id, properties) {
+function feature(id, properties, x0 = 0, y0 = 0, x1 = 1, y1 = 1) {
   return {
     type: "Feature",
     id,
@@ -41,11 +41,11 @@ function feature(id, properties) {
       type: "Polygon",
       coordinates: [
         [
-          [0, 0],
-          [1, 0],
-          [1, 1],
-          [0, 1],
-          [0, 0],
+          [x0, y0],
+          [x1, y0],
+          [x1, y1],
+          [x0, y1],
+          [x0, y0],
         ],
       ],
     },
@@ -54,13 +54,15 @@ function feature(id, properties) {
 }
 
 function createHost() {
+  const firstFeature = feature("p1", { name: "Alpha", label: "A1", reviewed: "" }, 0, 0, 1, 1);
+  const secondFeature = feature("p2", { name: "Beta", label: "B1", reviewed: "" }, 1, 0, 2, 1);
   const state = {
     layers: [
       { id: "vec", name: "Places", type: "geojson", visible: true, opacity: 1 },
       { id: "dem", name: "DEM", type: "cog", visible: true, opacity: 1 },
     ],
-    features: new Map([["vec", [feature("p1", { name: "Alpha", reviewed: "" })]]]),
-    selection: [feature("p1", { name: "Alpha", reviewed: "" })],
+    features: new Map([["vec", [firstFeature, secondFeature]]]),
+    selection: [firstFeature],
     selectedLayerId: "vec",
     panels: new Map(),
     exported: [],
@@ -244,6 +246,10 @@ const results = [];
   assert.ok((state.features.get(gridLayer.id) ?? []).length > 0, "gridcraft: grid has cells");
   assert.ok(hasText(container, "Cells"), "gridcraft: result summary rendered");
   assert.ok(
+    state.styles.some((entry) => entry.text.includes('"fill-opacity":0')),
+    "gridcraft: cells are unfilled outlines",
+  );
+  assert.ok(
     state.styles.some((entry) => entry.text.includes('"text-field"')),
     "gridcraft: labels are configured",
   );
@@ -256,20 +262,69 @@ const results = [];
 {
   const bundle = await loadBundle("markercraft");
   const { host, state, plugin, container } = await activate(bundle);
+  const settingsDrawer = container.querySelector("[data-craft-settings]");
+  const settingsBtn = container.querySelector('button[aria-label="Settings"]');
+  assert.ok(settingsDrawer && settingsDrawer.hidden === true, "markercraft: settings hidden by default");
+  assert.ok(settingsBtn, "markercraft: settings gear button present");
+  settingsBtn.click();
+  assert.equal(settingsDrawer.hidden, false, "markercraft: settings opens on gear click");
+  assert.equal(state.mapHandlers.length, 1, "markercraft: attached map click handler");
+  const fittedBeforeClick = state.fitted.length;
+  state.mapHandlers[0]({ lngLat: { lng: 0.5, lat: 0.5 }, point: { x: 0, y: 0 } });
+  assert.ok(hasText(container, "Selected A1"), "markercraft: map click selects feature");
+  assert.ok(state.fitted.length > fittedBeforeClick, "markercraft: zooms to clicked cell extent");
+  const highlightLayer = state.layers.find((layer) => layer.name === "MarkerCraft Active");
+  assert.ok(highlightLayer, "markercraft: creates active highlight layer");
+  assert.ok(
+    state.styles.some((entry) => entry.layerId === highlightLayer.id && entry.text.includes("#facc15")),
+    "markercraft: styles active highlight with yellow border",
+  );
+  assert.equal(
+    state.features.get(highlightLayer.id)?.[0]?.properties?.label,
+    "A1",
+    "markercraft: active highlight tracks A1",
+  );
   const fieldSelect = [...container.querySelectorAll("select")].find((node) =>
     [...node.options].some((option) => option.value === "reviewed"),
   );
   assert.ok(fieldSelect, "markercraft: field select lists the attribute");
   fieldSelect.value = "reviewed";
   fieldSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  const fittedBeforeMark = state.fitted.length;
   button(container, "Mark & next").click();
   const updated = state.features.get("vec") ?? [];
   const changed = updated.find((entry) => entry.id === "p1");
   assert.ok(changed, "markercraft: feature still present");
   assert.equal(changed.properties.reviewed, "checked", "markercraft: wrote the attribute");
-  assert.ok(hasText(container, "1/1 reviewed"), "markercraft: progress updated");
+  const reviewedLayer = state.layers.find((layer) => layer.name === "MarkerCraft Reviewed");
+  assert.ok(reviewedLayer, "markercraft: creates reviewed green overlay layer");
+  assert.ok(
+    state.styles.some((entry) => entry.layerId === reviewedLayer.id && entry.text.includes("#22c55e")),
+    "markercraft: styles reviewed overlay green",
+  );
+  assert.equal(
+    state.features.get(reviewedLayer.id)?.[0]?.properties?.label,
+    "A1",
+    "markercraft: reviewed overlay includes A1",
+  );
+  assert.ok(hasText(container, "1/2 reviewed"), "markercraft: progress updated");
+  assert.ok(hasText(container, "Active: B1"), "markercraft: advanced from A1 to B1");
+  const activeAfterMark = state.layers.find((layer) => layer.name === "MarkerCraft Active");
+  assert.ok(activeAfterMark, "markercraft: keeps active highlight layer on B1");
+  assert.equal(
+    state.features.get(activeAfterMark.id)?.[0]?.properties?.label,
+    "B1",
+    "markercraft: yellow highlight moved to B1",
+  );
+  assert.ok(state.fitted.length > fittedBeforeMark, "markercraft: zoomed to B1 extent");
   plugin.deactivate(host);
-  results.push("markercraft: wrote reviewed=checked");
+  assert.ok(
+    !state.layers.some(
+      (layer) => layer.name === "MarkerCraft Active" || layer.name === "MarkerCraft Reviewed",
+    ),
+    "markercraft: removes highlight and reviewed overlays on deactivate",
+  );
+  results.push("markercraft: wrote reviewed=checked, green style, A1 -> B1");
 }
 
 // --- FlickerCraft ----------------------------------------------------------
@@ -387,6 +442,114 @@ const results = [];
   assert.ok(state.panels.size > 0, "gridcraft: panel still registered");
   assert.ok(container.querySelector(".craft-panel"), "gridcraft: remounted after state apply");
   plugin.deactivate(host);
+}
+
+// --- cross-plugin defaults handoff -----------------------------------------
+{
+  const { host, state } = createHost();
+  const projectBundle = await loadBundle("projectcraft");
+  const gridBundle = await loadBundle("gridcraft");
+  const flickerBundle = await loadBundle("flickercraft");
+  const markerBundle = await loadBundle("markercraft");
+  const pixelBundle = await loadBundle("pixelcraft");
+
+  const mounted = new Map();
+  for (const bundle of [projectBundle, gridBundle, flickerBundle, markerBundle, pixelBundle]) {
+    await bundle.plugin.activate(host);
+    const panel = state.panels.get(`${bundle.plugin.id}-panel`);
+    assert.ok(panel, `handoff: ${bundle.plugin.id} registered panel`);
+    const node = document.createElement("div");
+    document.body.append(node);
+    panel.render(node);
+    mounted.set(bundle.plugin.id, node);
+  }
+
+  const projectNode = mounted.get("projectcraft");
+  const editor = projectNode.querySelector("textarea");
+  editor.value = JSON.stringify(
+    {
+      name: "AVIRIS-3 Handoff",
+      layers: [
+        {
+          name: "dNBR Clip (Edit)",
+          type: "cog",
+          url: "https://example.test/edit.tif",
+          bounds: [-118.54, 34.03, -118.49, 34.08],
+          group: "Remote Sensing/dNBR",
+        },
+        {
+          name: "dNBR Clip (Source)",
+          type: "cog",
+          url: "https://example.test/source.tif",
+          bounds: [-118.54, 34.03, -118.49, 34.08],
+          group: "Remote Sensing/dNBR",
+        },
+        {
+          name: "AVIRIS-3 dNBR Color (ImageServer)",
+          type: "imageserver",
+          url: "https://example.test/arcgis/rest/services/dnbr/ImageServer",
+          bounds: [-118.55, 34.02, -118.01, 34.23],
+          group: "Remote Sensing/Reference",
+        },
+      ],
+      defaults: {
+        gridcraft: { source: "dNBR Clip (Edit)", cellValue: 0.5, unit: "km", labelStyle: "alphanumeric", addLabels: true },
+        flickercraft: { layers: ["dNBR Clip (Edit)", "dNBR Clip (Source)"], intervalMs: 800, mode: "cycle" },
+        markercraft: { field: "reviewed", value: "checked", noteField: "review_note" },
+        pixelcraft: { target: "dNBR Clip (Edit)", source: "dNBR Clip (Source)", band: 1, status: "edited" },
+      },
+    },
+    null,
+    2,
+  );
+  editor.dispatchEvent(new Event("input", { bubbles: true }));
+  button(projectNode, "Add layers").click();
+  await tick(60);
+
+  // ImageServer was registered via addTileLayer with /exportImage
+  assert.ok(
+    state.tiles.some((entry) => entry.name === "AVIRIS-3 dNBR Color (ImageServer)" && entry.url.includes("/exportImage?")),
+    "handoff: projectcraft loaded imageserver via addTileLayer",
+  );
+
+  // GridCraft lists all project layers (geojson, cog, xyz) and pre-selected dNBR Clip (Edit)
+  const gridNode = mounted.get("gridcraft");
+  const gridSourceSelect = gridNode.querySelector("select");
+  const gridSourceLabels = [...gridSourceSelect.options].map((option) => option.textContent);
+  assert.ok(
+    gridSourceLabels.some((label) => label.includes("dNBR Clip (Edit) (cog)")),
+    "handoff: gridcraft lists COG layer",
+  );
+  assert.ok(
+    gridSourceLabels.some((label) => label.includes("AVIRIS-3 dNBR Color (ImageServer) (xyz)")),
+    "handoff: gridcraft lists ImageServer layer",
+  );
+  const editLayer = state.layers.find((layer) => layer.name === "dNBR Clip (Edit)");
+  const sourceLayer = state.layers.find((layer) => layer.name === "dNBR Clip (Source)");
+  assert.equal(gridBundle.plugin.getProjectState().sourceId, editLayer.id, "handoff: gridcraft sourceId");
+  assert.equal(gridBundle.plugin.getProjectState().cellValue, 0.5, "handoff: gridcraft cellValue");
+  assert.equal(gridBundle.plugin.getProjectState().unit, "km", "handoff: gridcraft unit");
+  button(gridNode, "Create grid").click();
+  const createdGrid = state.layers.find((layer) => layer.name.startsWith("GridCraft "));
+  assert.ok(createdGrid, "handoff: gridcraft created grid");
+
+  // FlickerCraft selected only the two dNBR Clip layers at 800 ms
+  assert.equal(flickerBundle.plugin.getProjectState().intervalMs, 800, "handoff: flickercraft intervalMs");
+  assert.equal(flickerBundle.plugin.getProjectState().selectedIds.length, 2, "handoff: flickercraft 2 layers");
+
+  // MarkerCraft picked up the newly created GridCraft layer and review defaults
+  assert.equal(markerBundle.plugin.getProjectState().layerId, createdGrid.id, "handoff: markercraft auto-selected grid");
+  assert.equal(markerBundle.plugin.getProjectState().field, "reviewed", "handoff: markercraft field");
+  assert.equal(markerBundle.plugin.getProjectState().value, "checked", "handoff: markercraft value");
+
+  // PixelCraft pre-selected dNBR Clip (Edit) as target and dNBR Clip (Source) as source
+  assert.equal(pixelBundle.plugin.getProjectState().targetId, editLayer.id, "handoff: pixelcraft targetId");
+  assert.equal(pixelBundle.plugin.getProjectState().sourceId, sourceLayer.id, "handoff: pixelcraft sourceId");
+
+  for (const bundle of [pixelBundle, markerBundle, flickerBundle, gridBundle, projectBundle]) {
+    bundle.plugin.deactivate(host);
+  }
+  results.push("handoff: projectcraft defaults pre-loaded all 4 plugins");
 }
 
 console.log("Load test passed:");

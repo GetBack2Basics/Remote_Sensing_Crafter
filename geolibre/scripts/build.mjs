@@ -11,7 +11,7 @@ const srcRoot = root;
 const outRoot = join(root, "dist");
 const EXPECTED_VERSION = "1.0.0";
 
-const SKIP = new Set(["dist", "node_modules", "scripts", "shared", "test", "examples"]);
+const SKIP = new Set(["dist", "docs", "node_modules", "scripts", "shared", "test", "examples"]);
 
 const pluginIds = (await readdir(srcRoot, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory() && !SKIP.has(entry.name))

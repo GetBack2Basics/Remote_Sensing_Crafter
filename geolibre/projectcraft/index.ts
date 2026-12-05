@@ -9,10 +9,17 @@
 import manifest from "./plugin.json";
 import type {
   AppAPI,
+  CogOptions,
   GeoLibreFeatureCollection,
   GeoLibrePlugin,
+  LngLatBounds,
 } from "../shared/host-api";
 import { ICON_PROJECT } from "../shared/icons";
+import {
+  clearProjectDefaults,
+  publishProjectDefaults,
+  type CraftDefaults,
+} from "../shared/bus";
 import {
   button,
   el,
@@ -20,6 +27,7 @@ import {
   kv,
   mountPanel,
   note,
+  panelStillMounted,
   section,
   textarea,
   type PanelParts,
@@ -27,9 +35,14 @@ import {
 
 interface ManifestLayer {
   name: string;
-  type: "geojson" | "cog" | "xyz" | "wms";
+  type: "geojson" | "cog" | "xyz" | "wms" | "imageserver";
   url: string;
   group?: string;
+  bounds?: LngLatBounds;
+  bands?: string;
+  colormap?: string;
+  nodata?: number;
+  opacity?: number;
   layers?: string;
   format?: string;
   transparent?: boolean;
@@ -38,6 +51,7 @@ interface ManifestLayer {
 interface Manifest {
   name?: string;
   layers: ManifestLayer[];
+  defaults?: CraftDefaults;
 }
 
 interface ProjectState {
@@ -53,6 +67,7 @@ interface Mounted {
 }
 
 const PANEL_ID = "projectcraft-panel";
+const PANEL_TITLE = "ProjectCraft";
 
 const SAMPLE: Manifest = {
   name: "Craft sample",
@@ -91,13 +106,35 @@ function parseManifest(text: string): Manifest | null {
   try {
     const parsed = JSON.parse(text) as Manifest;
     if (!parsed || !Array.isArray(parsed.layers)) return null;
+    if (
+      parsed.defaults !== undefined &&
+      (typeof parsed.defaults !== "object" || parsed.defaults === null || Array.isArray(parsed.defaults))
+    ) {
+      return null;
+    }
     for (const layer of parsed.layers) {
       if (!layer || typeof layer.name !== "string" || typeof layer.type !== "string") return null;
-      if (!["geojson", "cog", "xyz", "wms"].includes(layer.type)) return null;
+      if (!["geojson", "cog", "xyz", "wms", "imageserver"].includes(layer.type)) return null;
       if (typeof layer.url !== "string" || layer.url.length === 0) return null;
       if (layer.group !== undefined && typeof layer.group !== "string") return null;
+      if (
+        layer.bounds !== undefined &&
+        (!Array.isArray(layer.bounds) ||
+          layer.bounds.length !== 4 ||
+          layer.bounds.some((value) => typeof value !== "number" || !Number.isFinite(value)))
+      ) {
+        return null;
+      }
       if (layer.format !== undefined && typeof layer.format !== "string") return null;
       if (layer.transparent !== undefined && typeof layer.transparent !== "boolean") return null;
+      if (layer.bands !== undefined && typeof layer.bands !== "string") return null;
+      if (layer.colormap !== undefined && typeof layer.colormap !== "string") return null;
+      if (layer.nodata !== undefined && (typeof layer.nodata !== "number" || !Number.isFinite(layer.nodata))) {
+        return null;
+      }
+      if (layer.opacity !== undefined && (typeof layer.opacity !== "number" || !Number.isFinite(layer.opacity))) {
+        return null;
+      }
       if (layer.type === "wms" && (typeof layer.layers !== "string" || layer.layers.length === 0)) {
         return null;
       }
@@ -131,11 +168,15 @@ function validate(): void {
     acc[layer.type] = (acc[layer.type] ?? 0) + 1;
     return acc;
   }, {});
+  const defaultKeys = parsed.defaults
+    ? Object.keys(parsed.defaults).filter((key) => Boolean((parsed.defaults as Record<string, unknown>)[key]))
+    : [];
   mounted.summary.replaceChildren(
     kv([
       ["Manifest", parsed.name ?? "unnamed"],
       ["Layers", String(parsed.layers.length)],
       ...Object.entries(counts).map(([type, count]) => [type, String(count)] as [string, string]),
+      ...(defaultKeys.length ? [["Defaults", defaultKeys.join(", ")] as [string, string]] : []),
     ]),
   );
   mounted.parts.setStatus("Manifest is valid.", "ok");
@@ -152,24 +193,80 @@ async function loadGeoJson(layer: ManifestLayer): Promise<string> {
   return app.addGeoJsonLayer(layer.name, data, layer.url);
 }
 
-async function addOne(layer: ManifestLayer): Promise<string> {
+async function imageServerConfig(
+  layer: ManifestLayer,
+): Promise<{ tileUrl: string; bounds?: LngLatBounds }> {
+  const base = layer.url.replace(/\/+$/, "");
+  const tileUrl = `${base}/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&dpi=96&f=image`;
+  if (layer.bounds) return { tileUrl, bounds: layer.bounds };
+  try {
+    const response = await fetch(`${base}?f=pjson`);
+    if (response.ok) {
+      const meta = (await response.json()) as {
+        extent?: {
+          xmin?: number;
+          ymin?: number;
+          xmax?: number;
+          ymax?: number;
+          spatialReference?: { wkid?: number; latestWkid?: number };
+        };
+      };
+      const ext = meta.extent;
+      const wkid = ext?.spatialReference?.latestWkid ?? ext?.spatialReference?.wkid;
+      if (
+        wkid === 4326 &&
+        typeof ext?.xmin === "number" &&
+        typeof ext?.ymin === "number" &&
+        typeof ext?.xmax === "number" &&
+        typeof ext?.ymax === "number"
+      ) {
+        return { tileUrl, bounds: [ext.xmin, ext.ymin, ext.xmax, ext.ymax] };
+      }
+    }
+  } catch {
+    // Metadata lookup is best-effort; tiles still load without explicit bounds.
+  }
+  return { tileUrl };
+}
+
+async function addOne(layer: ManifestLayer): Promise<{ id: string; bounds?: LngLatBounds }> {
   if (!app) throw new Error("No host");
-  if (layer.type === "geojson") return loadGeoJson(layer);
+  if (layer.type === "geojson") return { id: await loadGeoJson(layer), bounds: layer.bounds };
   if (layer.type === "cog") {
     if (!app.addCogLayer) throw new Error("host has no COG support");
-    return app.addCogLayer(layer.name, layer.url);
+    const cogOptions: CogOptions = {};
+    if (layer.bands !== undefined) cogOptions.bands = layer.bands;
+    if (layer.colormap !== undefined) cogOptions.colormap = layer.colormap;
+    if (layer.nodata !== undefined) cogOptions.nodata = layer.nodata;
+    if (layer.opacity !== undefined) cogOptions.opacity = layer.opacity;
+    const hasOptions = Object.keys(cogOptions).length > 0;
+    return {
+      id: await app.addCogLayer(layer.name, layer.url, hasOptions ? cogOptions : undefined),
+      bounds: layer.bounds,
+    };
   }
   if (layer.type === "xyz") {
     if (!app.addTileLayer) throw new Error("host has no tile support");
-    return app.addTileLayer(layer.name, layer.url);
+    return {
+      id: app.addTileLayer(layer.name, layer.url, layer.bounds ? { bounds: layer.bounds } : undefined),
+      bounds: layer.bounds,
+    };
+  }
+  if (layer.type === "imageserver") {
+    if (!app.addTileLayer) throw new Error("host has no tile support");
+    const { tileUrl, bounds } = await imageServerConfig(layer);
+    return { id: app.addTileLayer(layer.name, tileUrl, { tileSize: 256, bounds }), bounds };
   }
   if (!app.addWmsLayer) throw new Error("host has no WMS support");
-  return app.addWmsLayer(layer.name, {
-    url: layer.url,
-    layers: layer.layers ?? "",
-    format: layer.format ?? "image/png",
-    transparent: layer.transparent ?? true,
-  });
+  return {
+    id: app.addWmsLayer(layer.name, {
+      url: layer.url,
+      layers: layer.layers ?? "",
+      format: layer.format ?? "image/png",
+      transparent: layer.transparent ?? true,
+    }),
+    bounds: layer.bounds,
+  };
 }
 
 async function addLayers(): Promise<void> {
@@ -182,11 +279,11 @@ async function addLayers(): Promise<void> {
   clearLog();
   mounted.parts.setStatus(`Loading ${parsed.layers.length} layer(s)…`, "busy");
 
-  const added: Array<{ layer: ManifestLayer; id: string }> = [];
+  const added: Array<{ layer: ManifestLayer; id: string; bounds?: LngLatBounds }> = [];
   for (const layer of parsed.layers) {
     try {
-      const id = await addOne(layer);
-      added.push({ layer, id });
+      const { id, bounds } = await addOne(layer);
+      added.push({ layer, id, bounds });
       log(`added ${layer.type}: ${layer.name}`);
     } catch (error) {
       log(`skipped ${layer.name}: ${error instanceof Error ? error.message : String(error)}`);
@@ -216,6 +313,27 @@ async function addLayers(): Promise<void> {
         log(`group ${path} failed: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
+  }
+
+  const layerBoundsById: Record<string, LngLatBounds> = {};
+  for (const entry of added) {
+    if (entry.bounds) layerBoundsById[entry.id] = entry.bounds;
+  }
+  if (parsed.defaults || Object.keys(layerBoundsById).length > 0) {
+    const layerIdsByName: Record<string, string> = {};
+    for (const entry of added) layerIdsByName[entry.layer.name] = entry.id;
+    publishProjectDefaults({
+      manifestName: parsed.name,
+      layerIdsByName,
+      layerBoundsById,
+      defaults: parsed.defaults ?? {},
+    });
+    const keys = parsed.defaults
+      ? Object.keys(parsed.defaults).filter((key) =>
+          Boolean((parsed.defaults as Record<string, unknown>)[key]),
+        )
+      : [];
+    if (keys.length > 0) log(`applied defaults for ${keys.join(", ")}`);
   }
 
   const first = added[0].id;
@@ -265,7 +383,7 @@ function fitLayers(): void {
 
 function mount(container: HTMLElement): void {
   const parts = mountPanel(container, {
-    title: "ProjectCraft",
+    title: PANEL_TITLE,
     tagline: "Load a standard layer set with groups from a JSON manifest.",
     badge: "v" + manifest.version,
   });
@@ -285,7 +403,7 @@ function mount(container: HTMLElement): void {
   body.append(
     section("Manifest", [
       field("Layer manifest (JSON)", editor),
-      note("Types: geojson, cog, xyz, wms. A group path like “A/B” creates nested groups."),
+      note("Types: geojson, cog, xyz, wms, imageserver. A group path like “A/B” creates nested groups."),
     ]),
     section("Load", [
       el("div", { class: "craft-row wrap" }, [
@@ -316,12 +434,18 @@ export const plugin: GeoLibrePlugin = {
       title: manifest.name,
       icon: ICON_PROJECT,
       defaultWidth: 380,
-      render: (container) => mount(container),
+      render: (container) => {
+        mount(container);
+        return () => {
+          if (mounted?.container === container) mounted = null;
+        };
+      },
     }) ?? null;
     if (!disposePanel) return false;
     host.openRightPanel?.(PANEL_ID);
   },
   deactivate(host) {
+    clearProjectDefaults();
     disposePanel?.();
     disposePanel = null;
     host.unregisterRightPanel?.(PANEL_ID);
@@ -336,7 +460,12 @@ export const plugin: GeoLibrePlugin = {
     if (!value || typeof value !== "object") return false;
     const next = value as Partial<ProjectState>;
     if (typeof next.manifest === "string") state.manifest = next.manifest;
-    if (mounted) mount(mounted.container);
+    if (
+      mounted &&
+      panelStillMounted(mounted.container, PANEL_TITLE, app?.getActiveRightPanel?.(), PANEL_ID)
+    ) {
+      mount(mounted.container);
+    }
     return true;
   },
 };

@@ -1,1 +1,1 @@
-{"id": "markercraft", "name": "Remote Sensing Crafter: MarkerCraft", "version": "1.0.0", "entry": "dist/index.js", "description": "Step through vector features, apply an attribute value and note, and track review progress.", "engines": ["maplibre", "mapbox", "cesium", "arcgis"]}
+{"id": "markercraft", "name": "MarkerCraft", "version": "1.0.0", "entry": "dist/index.js", "description": "Step through vector features, apply an attribute value and note, and track review progress.", "engines": ["maplibre", "mapbox", "cesium", "arcgis"]}

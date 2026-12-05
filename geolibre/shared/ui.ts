@@ -40,6 +40,14 @@ const CSS = `
 .craft-btn.primary { background: #0f766e; border-color: #0f766e; color: #fff; }
 .craft-btn.primary:hover { background: #115e59; }
 .craft-btn.danger { color: #b91c1c; border-color: rgba(185,28,28,.4); }
+.craft-icon-btn { font: inherit; font-size: 14px; line-height: 1; color: inherit; cursor: pointer;
+  background: transparent; border: 1px solid rgba(127,127,127,.28); border-radius: 6px;
+  padding: 3px 7px; }
+.craft-icon-btn:hover { background: rgba(127,127,127,.14); }
+.craft-icon-btn[aria-expanded="true"] { background: rgba(15,118,110,.14); border-color: #0f766e; color: #0f766e; }
+.craft-settings-drawer { margin-bottom: 12px; padding: 10px; border-radius: 6px;
+  border: 1px solid rgba(127,127,127,.26); background: rgba(127,127,127,.05); }
+.craft-settings-drawer[hidden] { display: none; }
 .craft-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; opacity: .7; }
 .craft-status { margin-top: 8px; font-size: 11.5px; min-height: 16px; }
 .craft-status.ok { color: #047857; }
@@ -128,7 +136,7 @@ export interface PanelParts {
 
 export function mountPanel(
   container: HTMLElement,
-  opts: { title: string; tagline: string; badge?: string },
+  opts: { title: string; tagline: string; badge?: string; actions?: HTMLElement[] },
 ): PanelParts {
   ensureStyles();
   container.replaceChildren();
@@ -137,6 +145,7 @@ export function mountPanel(
     el("div", { class: "craft-head-row" }, [
       el("h2", { class: "craft-title", text: opts.title }),
       opts.badge ? el("span", { class: "craft-badge", text: opts.badge }) : null,
+      ...(opts.actions ?? []),
     ]),
     el("p", { class: "craft-tag", text: opts.tagline }),
   ]);
@@ -261,4 +270,22 @@ export function formatNumber(value: number, digits = 2): string {
 
 export function formatBounds(bounds: [number, number, number, number]): string {
   return bounds.map((value) => value.toFixed(3)).join(", ");
+}
+
+export function panelStillMounted(
+  container: HTMLElement | undefined,
+  expectedTitle: string,
+  activePanelId?: string | null,
+  panelId?: string,
+): boolean {
+  if (!container || !container.isConnected) return false;
+  if (
+    activePanelId !== undefined &&
+    activePanelId !== null &&
+    panelId &&
+    activePanelId !== panelId
+  ) {
+    return false;
+  }
+  return container.querySelector(".craft-title")?.textContent?.trim() === expectedTitle;
 }

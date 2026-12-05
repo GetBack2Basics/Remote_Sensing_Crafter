@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { buildGrid, cellLabel, degreesToMetres, metresToDegrees } from "../shared/geo";
+import {
+  buildGrid,
+  cellLabel,
+  degreesToMetres,
+  metresToDegrees,
+  pointInFeature,
+} from "../shared/geo";
 import { diffReadings, summarize } from "../shared/raster";
 import type { RasterWindowReading } from "../shared/host-api";
 
@@ -30,8 +36,32 @@ test("buildGrid covers the extent with labelled cells", () => {
   assert.equal(grid.rows, 10);
   assert.equal(grid.cols, 10);
   assert.equal(grid.collection.features.length, 100);
-  assert.equal(grid.collection.features[0].properties?.label, "A1");
-  assert.equal(grid.collection.features[99].properties?.label, "J10");
+  const first = grid.collection.features[0];
+  const last = grid.collection.features[99];
+  assert.equal(first.properties?.label, "A1");
+  assert.equal(first.properties?.reviewed, "");
+  // A1 sits at the top-left (west=0, north=10); J10 sits at bottom-right (east=10, south=0).
+  const firstRing = (first.geometry as { coordinates: number[][][] }).coordinates[0];
+  const lastRing = (last.geometry as { coordinates: number[][][] }).coordinates[0];
+  assert.equal(Math.min(...firstRing.map((p) => p[0])), 0);
+  assert.equal(Math.max(...firstRing.map((p) => p[1])), 10);
+  assert.equal(last.properties?.label, "J10");
+  assert.equal(Math.max(...lastRing.map((p) => p[0])), 10);
+  assert.equal(Math.min(...lastRing.map((p) => p[1])), 0);
+});
+
+test("pointInFeature matches clicked grid cells", () => {
+  const grid = buildGrid({
+    bounds: [0, 0, 2, 2],
+    cellSize: 1,
+    labelStyle: "alphanumeric",
+  });
+  assert.ok(grid);
+  const a1 = grid.collection.features.find((f) => f.properties?.label === "A1")!;
+  const b2 = grid.collection.features.find((f) => f.properties?.label === "B2")!;
+  assert.equal(pointInFeature(0.5, 1.5, a1), true);
+  assert.equal(pointInFeature(1.5, 0.5, a1), false);
+  assert.equal(pointInFeature(1.5, 0.5, b2), true);
 });
 
 test("buildGrid refuses invalid sizes and oversized grids", () => {

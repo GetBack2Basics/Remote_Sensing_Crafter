@@ -127,9 +127,9 @@ export function buildGrid(spec: GridSpec): GridResult | null {
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
       const x0 = west + col * cellSize;
-      const y0 = south + row * cellSize;
       const x1 = Math.min(x0 + cellSize, east);
-      const y1 = Math.min(y0 + cellSize, north);
+      const y1 = north - row * cellSize;
+      const y0 = Math.max(y1 - cellSize, south);
       features.push({
         type: "Feature",
         id: `cell-${row}-${col}`,
@@ -150,6 +150,7 @@ export function buildGrid(spec: GridSpec): GridResult | null {
           col: col + 1,
           label: cellLabel(row, col, labelStyle),
           cell_size_deg: cellSize,
+          reviewed: "",
         },
       });
     }
@@ -189,4 +190,44 @@ export function metresToDegrees(metres: number): number {
 
 export function degreesToMetres(degrees: number): number {
   return degrees * METRES_PER_DEGREE;
+}
+
+function pointInRing(lng: number, lat: number, ring: number[][]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+    const xi = ring[i][0];
+    const yi = ring[i][1];
+    const xj = ring[j][0];
+    const yj = ring[j][1];
+    const crosses = (yi > lat) !== (yj > lat);
+    if (crosses && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function pointInPolygonRings(lng: number, lat: number, rings: number[][][]): boolean {
+  if (rings.length === 0 || !pointInRing(lng, lat, rings[0])) return false;
+  for (let index = 1; index < rings.length; index += 1) {
+    if (pointInRing(lng, lat, rings[index])) return false;
+  }
+  return true;
+}
+
+export function pointInFeature(lng: number, lat: number, feature: GeoLibreFeature): boolean {
+  const bounds = featureBounds(feature);
+  if (!bounds) return false;
+  if (lng < bounds[0] || lng > bounds[2] || lat < bounds[1] || lat > bounds[3]) return false;
+  const geom = feature.geometry as { type?: string; coordinates?: unknown } | null;
+  if (!geom) return false;
+  if (geom.type === "Polygon" && Array.isArray(geom.coordinates)) {
+    return pointInPolygonRings(lng, lat, geom.coordinates as number[][][]);
+  }
+  if (geom.type === "MultiPolygon" && Array.isArray(geom.coordinates)) {
+    return (geom.coordinates as number[][][][]).some((rings) =>
+      pointInPolygonRings(lng, lat, rings),
+    );
+  }
+  return false;
 }

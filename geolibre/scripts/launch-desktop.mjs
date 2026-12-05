@@ -1,14 +1,44 @@
 #!/usr/bin/env node
-/** Open the Craft test project in an installed GeoLibre Desktop app. */
+/** Open a Craft project (or the default test project) in an installed GeoLibre Desktop app. */
 
 import { access, constants } from "node:fs/promises";
 import { spawn, spawnSync } from "node:child_process";
 import { homedir, platform } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const project = join(root, "examples", "craft-test.geolibre");
+const defaultProject = join(root, "examples", "craft-test.geolibre");
+
+async function exists(path) {
+  try {
+    await access(path, constants.F_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const args = process.argv.slice(2);
+if (args.includes("-h") || args.includes("--help")) {
+  console.log("Usage: node scripts/launch-desktop.mjs [project-file]");
+  process.exit(0);
+}
+
+let project = defaultProject;
+const projectArg = args[0];
+if (projectArg) {
+  const fromCwd = resolve(process.cwd(), projectArg);
+  const fromRoot = resolve(root, projectArg);
+  if (await exists(fromCwd)) {
+    project = fromCwd;
+  } else if (await exists(fromRoot)) {
+    project = fromRoot;
+  } else {
+    console.error(`Project file not found: ${projectArg}`);
+    process.exit(1);
+  }
+}
 
 const candidates = [
   process.env.GEOLIBRE_EXE,
@@ -19,15 +49,6 @@ const candidates = [
   process.env["PROGRAMFILES(X86)"] && join(process.env["PROGRAMFILES(X86)"], "GeoLibre", "GeoLibre.exe"),
   join(homedir(), "Applications", "GeoLibre.app"),
 ].filter(Boolean);
-
-async function exists(path) {
-  try {
-    await access(path, constants.F_OK);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 let executable = null;
 for (const candidate of candidates) {

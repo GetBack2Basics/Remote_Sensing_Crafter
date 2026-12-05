@@ -1,29 +1,46 @@
 {
-  "version": "0.2.0",
-  "name": "AVIRIS-3 dNBR Grid Review",
-  "mapView": {
-    "center": [-118.5, 34.1],
-    "zoom": 12,
-    "bearing": 0,
-    "pitch": 0
-  },
-  "basemapStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
-  "basemapVisible": true,
-  "basemapOpacity": 1,
-  "blankBackgroundColor": null,
-  "layers": [],
-  "layerGroups": [],
-  "styles": {},
-  "plugins": {
-    "manifestUrls": [],
-    "activePluginIds": [
-      "projectcraft",
-      "gridcraft",
-      "flickercraft",
-      "markercraft",
-      "pixelcraft"
-    ],
-    "mapControlPositions": {},
-    "settings": {}
-  }
+    "version":  "0.2.0",
+    "name":  "AVIRIS-3 dNBR Grid Review",
+    "mapView":  {
+                    "center":  [
+                                   -118.515,
+                                   34.055
+                               ],
+                    "zoom":  12,
+                    "bearing":  0,
+                    "pitch":  0
+                },
+    "basemapStyleUrl":  "https://tiles.openfreemap.org/styles/liberty",
+    "basemapVisible":  true,
+    "basemapOpacity":  1,
+    "blankBackgroundColor":  null,
+    "layers":  [
+
+               ],
+    "layerGroups":  [
+
+                    ],
+    "styles":  {
+
+               },
+    "plugins":  {
+                    "manifestUrls":  [
+
+                                     ],
+                    "activePluginIds":  [
+                                            "projectcraft",
+                                            "gridcraft",
+                                            "flickercraft",
+                                            "markercraft",
+                                            "pixelcraft"
+                                        ],
+                    "mapControlPositions":  {
+
+                                            },
+                    "settings":  {
+                                     "projectcraft":  {
+                                                          "manifest":  "{\n  \"name\": \"AVIRIS-3 dNBR - Palisades Fire (ImageServer + Clip)\",\n  \"layers\": [\n    {\n      \"name\": \"dNBR Clip (Edit)\",\n      \"type\": \"cog\",\n      \"url\": \"./aviris-data/palisades_dnbr_clip_edit.tif\",\n      \"bounds\": [-118.54, 34.03, -118.49, 34.08],\n      \"nodata\": 0,\n      \"group\": \"Remote Sensing/dNBR\"\n    },\n    {\n      \"name\": \"dNBR Clip (Source)\",\n      \"type\": \"cog\",\n      \"url\": \"./aviris-data/palisades_dnbr_clip.tif\",\n      \"bounds\": [-118.54, 34.03, -118.49, 34.08],\n      \"nodata\": 0,\n      \"group\": \"Remote Sensing/dNBR\"\n    },\n    {\n      \"name\": \"AVIRIS-3 dNBR Color (ImageServer)\",\n      \"type\": \"imageserver\",\n      \"url\": \"https://gis.earthdata.nasa.gov/portal/rest/services/DISASTERS_202501_FIRE_CA/2501_aviris_dnbr_color/ImageServer\",\n      \"bounds\": [-118.542312, 34.029625, -118.012842, 34.231577],\n      \"group\": \"Remote Sensing/Reference\"\n    }\n  ],\n  \"defaults\": {\n    \"gridcraft\": {\n      \"source\": \"dNBR Clip (Edit)\",\n      \"cellValue\": 0.5,\n      \"unit\": \"km\",\n      \"labelStyle\": \"alphanumeric\",\n      \"addLabels\": true\n    },\n    \"flickercraft\": {\n      \"layers\": [\"dNBR Clip (Edit)\", \"dNBR Clip (Source)\"],\n      \"intervalMs\": 800,\n      \"mode\": \"cycle\"\n    },\n    \"markercraft\": {\n      \"field\": \"reviewed\",\n      \"value\": \"checked\",\n      \"noteField\": \"review_note\"\n    },\n    \"pixelcraft\": {\n      \"target\": \"dNBR Clip (Edit)\",\n      \"source\": \"dNBR Clip (Source)\",\n      \"band\": 1,\n      \"status\": \"edited\"\n    }\n  }\n}"
+                                                      }
+                                 }
+                }
 }
